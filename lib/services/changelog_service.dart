@@ -34,6 +34,41 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.1.4': {
+    Language.en: [
+      'feedback and bug-report emails now include app and device details.',
+    ],
+    Language.de: [
+      'e-mails für feedback und fehlerberichte enthalten jetzt app- und gerätedetails.',
+    ],
+    Language.es: [
+      'los correos de comentarios e informes de errores ahora incluyen datos de la app y del dispositivo.',
+    ],
+    Language.fr: [
+      'les e-mails de commentaires et de signalement de bugs incluent désormais les informations sur l’application et l’appareil.',
+    ],
+    Language.hi: [
+      'सुझाव और समस्या की रिपोर्ट वाले ईमेल में अब ऐप और डिवाइस की जानकारी शामिल है।',
+    ],
+    Language.it: [
+      'le email di feedback e segnalazione dei problemi ora includono i dettagli dell’app e del dispositivo.',
+    ],
+    Language.ja: ['フィードバックや不具合報告のメールに、アプリと端末の情報が含まれるようになりました。'],
+    Language.ko: ['피드백 및 버그 신고 이메일에 앱과 기기 정보가 포함됩니다.'],
+    Language.nl: [
+      'e-mails met feedback en foutmeldingen bevatten nu app- en apparaatgegevens.',
+    ],
+    Language.pt: [
+      'os e-mails de feedback e relatos de erros agora incluem dados do app e do dispositivo.',
+    ],
+    Language.ru: [
+      'письма с отзывами и сообщениями об ошибках теперь содержат данные приложения и устройства.',
+    ],
+    Language.tr: [
+      'geri bildirim ve hata bildirme e-postaları artık uygulama ve cihaz bilgilerini içeriyor.',
+    ],
+    Language.zh: ['反馈和问题报告邮件现在会包含应用和设备信息。'],
+  },
   '1.1.3': {
     Language.en: [
       'after several compressions, you can open github from the results screen to star minimo.',

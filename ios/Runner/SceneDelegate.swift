@@ -52,6 +52,17 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
     photosChannel = channel
     channel.setMethodCallHandler { call, result in
       switch call.method {
+      case "getDeviceInfo":
+        var system = utsname()
+        let status = uname(&system)
+        let model = withUnsafeBytes(of: &system.machine) { bytes in
+          String(decoding: bytes.prefix { $0 != 0 }, as: UTF8.self)
+        }
+        result([
+          "systemName": "iOS",
+          "systemVersion": UIDevice.current.systemVersion,
+          "model": status == 0 ? model : "unknown",
+        ])
       case "pickPhotos":
         let source = (call.arguments as? [String: Any])?["source"] as? String ?? "gallery"
         self.pickPhotos(source: source, result: result)

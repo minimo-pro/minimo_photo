@@ -37,10 +37,8 @@ If unseen changes exist, `showChangelogDialog()` presents a content-sized
 `stupid_simple_sheet` (scroll-to-drag dismiss). Dismissing the sheet marks
 the current version as seen.
 
-The About screen includes a What's New link when `currentUpdate()` finds
-nonempty notes for the installed version. It reopens that version's notes even
-after dismissal. With an empty map, both the automatic sheet and this link stay
-hidden.
+The About screen has no What's New button. Release notes appear automatically
+for unseen updates; an empty changelog keeps the automatic sheet hidden.
 
 ## Release Checklist
 

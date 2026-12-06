@@ -30,6 +30,11 @@ class MainActivity : FlutterActivity() {
         photosChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "minimo_photo/photos")
         photosChannel.setMethodCallHandler { call, result ->
             when (call.method) {
+                "getDeviceInfo" -> result.success(mapOf(
+                    "systemName" to "Android",
+                    "systemVersion" to Build.VERSION.RELEASE,
+                    "model" to Build.MODEL,
+                ))
                 "pickPhotos" -> pickPhotos(call.arguments, result)
                 "cancelPhotoPick" -> cancelPhotoPick(result)
                 "removeLocation" -> removeLocation(call.arguments as? String, result)
