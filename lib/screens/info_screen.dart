@@ -71,7 +71,12 @@ class InfoScreen extends StatelessWidget {
 
   Future<void> _sendEmail(BuildContext context, {String? subject}) async {
     final strings = S.of(context);
-    final info = await PackageInfo.fromPlatform();
+    PackageInfo? info;
+    try {
+      info = await PackageInfo.fromPlatform();
+    } on Exception {
+      // Package diagnostics must not prevent composing a message.
+    }
     Map<String, String>? device;
     try {
       device = await const MethodChannel('minimo_photo/photos')
@@ -81,12 +86,12 @@ class InfoScreen extends StatelessWidget {
     }
     final body =
         '\n\n'
-        'Application Name: ${info.appName}\n'
+        'Application Name: ${info?.appName ?? strings.appName}\n'
         '${device?['systemName'] ?? (Platform.isIOS ? 'iOS' : 'Android')}: '
         '${device?['systemVersion'] ?? 'unknown'}\n'
         'Device Model: ${device?['model'] ?? 'unknown'}\n'
-        'App Version: ${info.version}\n'
-        'App Build: ${info.buildNumber}';
+        'App Version: ${info?.version ?? 'unknown'}\n'
+        'App Build: ${info?.buildNumber ?? 'unknown'}';
     final uri = Uri(
       scheme: 'mailto',
       path: _email,
