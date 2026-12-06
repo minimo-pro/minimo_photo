@@ -18,10 +18,37 @@ void main() {
     PackageInfo.setMockInitialValues(
       appName: 'minimo',
       packageName: 'minimo',
-      version: '1.1.2',
-      buildNumber: '17',
+      version: '1.1.4',
+      buildNumber: '19',
       buildSignature: '',
     );
+    const deviceChannel = MethodChannel('minimo_photo/photos');
+    var failDeviceInfo = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      deviceChannel,
+      (call) async {
+        expect(call.method, 'getDeviceInfo');
+        if (failDeviceInfo) throw PlatformException(code: 'UNAVAILABLE');
+        return {
+          'systemName': 'iOS',
+          'systemVersion': '27.2',
+          'model': 'iPhone18,4',
+        };
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        deviceChannel,
+        null,
+      ),
+    );
+    const expectedBody =
+        '\n\n'
+        'Application Name: minimo\n'
+        'iOS: 27.2\n'
+        'Device Model: iPhone18,4\n'
+        'App Version: 1.1.4\n'
+        'App Build: 19';
     const channel = MethodChannel('plugins.flutter.io/url_launcher');
     MethodCall? launched;
     var failLaunch = false;
@@ -51,6 +78,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.textContaining('что нового'), findsNothing);
     final share = find.text('поделиться с друзьями');
     final report = find.text('сообщить об ошибке');
     await tester.ensureVisible(report);
@@ -66,10 +94,23 @@ void main() {
     expect(mail.scheme, 'mailto');
     expect(mail.path, 'khlebobul@gmail.com');
     expect(mail.queryParameters['subject'], endsWith(' — сообщить об ошибке'));
-    expect(
-      mail.queryParameters['body'],
-      'Опишите, что произошло и как повторить ошибку.',
+    expect(mail.queryParameters['body'], expectedBody);
+
+    failDeviceInfo = true;
+    await tester.tap(report);
+    await tester.pumpAndSettle();
+    final fallbackMail = Uri.parse(
+      (launched!.arguments as Map)['url'] as String,
     );
+    expect(
+      fallbackMail.queryParameters['body'],
+      contains('Device Model: unknown'),
+    );
+    expect(
+      fallbackMail.queryParameters['body'],
+      contains('App Version: 1.1.4'),
+    );
+    failDeviceInfo = false;
 
     MethodCall? clipboard;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -101,6 +142,15 @@ void main() {
     expect(arguments['url'], 'https://www.threads.com/@khlebobul');
     expect(arguments['useSafariVC'], isFalse);
     expect(arguments['useWebView'], isFalse);
+
+    final email = find.text('почта');
+    await tester.ensureVisible(email);
+    await tester.pumpAndSettle();
+    await tester.tap(email);
+    await tester.pumpAndSettle();
+    final feedback = Uri.parse((launched!.arguments as Map)['url'] as String);
+    expect(feedback.queryParameters['subject'], 'feedback minimo (photo)');
+    expect(feedback.queryParameters['body'], expectedBody);
 
     final website = find.text('вебсайт');
     await tester.ensureVisible(website);

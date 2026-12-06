@@ -1,3 +1,10 @@
+## [1.1.4]
+
+### Changed
+
+* Prefill feedback and bug-report emails with space for a message, the application name, OS version, device model, app version and build number.
+* Remove the What's New button from the About screen.
+
 ## [1.1.3]
 
 ### Added

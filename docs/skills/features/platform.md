@@ -4,6 +4,14 @@ Compression uses a package plugin. Photo selection uses the
 `minimo_photo/photos` method channel in `SceneDelegate.swift` on iOS and
 `MainActivity.kt` on Android. iOS gallery replacement uses the same channel.
 
+## Support email diagnostics
+
+`getDeviceInfo` on `minimo_photo/photos` returns `systemName`, `systemVersion`,
+and `model` for feedback and bug-report emails. iOS uses the `uname` machine
+identifier (for example, `iPhone18,4`) and `UIDevice` system version; Android
+uses `Build.MODEL` and `Build.VERSION.RELEASE`. No device identifiers are read.
+Unavailable device details become `unknown` without blocking email composition.
+
 ## Selection
 
 - iOS gallery: `PHPickerViewController`, no app-imposed selection limit; selected files are
