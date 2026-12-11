@@ -26,6 +26,8 @@ Before release, verify on physical Android and iOS devices:
 - saved and unsaved results survive background/resume; exit confirmation works
 - exit during import/save/share waits, then removes only that batch’s cache
 - gallery save and share sheet
+- iOS Photos Share menu: import one photo and a batch through both
+  `Send to minimo` and `Compress with minimo`, then open minimo and check the selection
 - screen stays awake during picker import and compression when enabled, then sleeps normally afterward
 - gallery/files import continues after backgrounding/locking the screen, for initial selection and add-more
 - system import progress/cancel on iOS 26+ and Android; cancellation removes only the current import's cache

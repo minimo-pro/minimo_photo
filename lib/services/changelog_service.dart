@@ -34,6 +34,41 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.1.5': {
+    Language.en: [
+      'on ios, you can now send photos to minimo from the actions list in the share menu.',
+    ],
+    Language.de: [
+      'unter ios kannst du fotos jetzt über die aktionsliste im teilen-menü an minimo senden.',
+    ],
+    Language.es: [
+      'en ios, ya puedes enviar fotos a minimo desde la lista de acciones del menú compartir.',
+    ],
+    Language.fr: [
+      'sur ios, vous pouvez désormais envoyer des photos à minimo depuis la liste d’actions du menu de partage.',
+    ],
+    Language.hi: [
+      'ios पर अब आप शेयर मेन्यू की कार्रवाइयों की सूची से फ़ोटो minimo में भेज सकते हैं।',
+    ],
+    Language.it: [
+      'su ios ora puoi inviare foto a minimo dall’elenco delle azioni nel menu di condivisione.',
+    ],
+    Language.ja: ['ios の共有メニューのアクション一覧から写真を minimo に送れるようになりました。'],
+    Language.ko: ['이제 ios의 공유 메뉴에 있는 동작 목록에서 사진을 minimo로 보낼 수 있어요.'],
+    Language.nl: [
+      'op ios kun je nu foto’s naar minimo sturen via de lijst met acties in het deelmenu.',
+    ],
+    Language.pt: [
+      'no ios, agora você pode enviar fotos para o minimo pela lista de ações no menu de compartilhamento.',
+    ],
+    Language.ru: [
+      'на ios фото теперь можно отправить в minimo из списка действий в меню «поделиться».',
+    ],
+    Language.tr: [
+      'ios’te artık paylaşım menüsündeki eylem listesinden minimo’ya fotoğraf gönderebilirsiniz.',
+    ],
+    Language.zh: ['现在可以从 ios 分享菜单的操作列表将照片发送到 minimo。'],
+  },
   '1.1.4': {
     Language.en: [
       'feedback and bug-report emails now include app and device details.',

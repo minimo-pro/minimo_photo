@@ -23,12 +23,15 @@ Also available: [minimo (video)](https://github.com/minimo-pro/minimo_video), fo
 - Quality presets and advanced controls with size estimates
 - EXIF preservation and optional location removal
 - Before-and-after comparison, gallery saving, and sharing
-- Share Extension and Shortcuts on iOS; sharing from other Android apps
+- Photo imports from the iOS Share menu and Shortcuts, and from other Android apps
 - Compression statistics, 13 languages, and light/dark themes
 
 Background runtime depends on the OS; force quit does not resume work.
 Android notifications show background progress and let you cancel; notification permission is requested on Android 13+.
 See [CHANGELOG.md](CHANGELOG.md) for details.
+
+On iOS, select photos, tap **Share**, then choose **Compress with minimo**
+in the actions list. Open minimo to continue with your selected photos.
 
 ## Native compression pipeline
 
