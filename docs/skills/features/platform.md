@@ -61,8 +61,11 @@ device/development console; there is no upload or in-app log storage.
 ## External photo imports
 
 - Android accepts `ACTION_SEND` and `ACTION_SEND_MULTIPLE` for images, copies up to 50 URIs into app cache, then opens `CompressRoute`.
-- iOS Share Extension and the `Compress Photos in minimo` Shortcut stage files in the `group.com.khlebobul.minimoPhoto` App Group inbox. The app copies a complete request into `picked_photos` before opening `CompressRoute`; the Shortcut quality preset becomes the initial setting.
-- Share Extension finishes after staging. Open minimo from the Home Screen to continue.
+- iOS offers `Send to minimo` in the app row and `Compress with minimo` in the actions list. The Share and Action extensions share the same import screen and stage 1–50 photos in the `group.com.khlebobul.minimoPhoto` inbox. Open minimo from the Home Screen to continue.
+- The `Compress Photos in minimo` Shortcut uses the same inbox. The app copies a complete request into `picked_photos` before opening `CompressRoute`; the Shortcut quality preset becomes the initial setting.
+- The `CompressAction` target shares the import controller and entitlements with
+  `ShareExtension`. To install a signed build, provision
+  `com.khlebobul.minimoPhoto.CompressAction` for the same App Group.
 
 ## Screen awake
 

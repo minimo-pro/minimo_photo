@@ -1,3 +1,9 @@
+## [1.1.5]
+
+### Added
+
+* On iOS, send photos to minimo from the Share menu’s actions list with **Compress with minimo**. Open minimo to compress the imported photos.
+
 ## [1.1.4]
 
 ### Changed
