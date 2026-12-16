@@ -7,14 +7,14 @@ ja, ko, nl, pt, ru, tr and zh, including both iPhone Duo decks.
 
 ## Start and restore
 
-Run from the repository root. Requires Node >=20.9, Flutter, Python 3, curl and
+Run from the repository root. Requires Node >=20.9, Flutter, Python >=3.11, curl and
 Chrome. Dependencies are pinned in `package-lock.json`; use `npm ci` after
 cloning. A virtual environment keeps Python dependencies out of the global
 installation:
 
 ```bash
-python3 -m venv store_screenshots/.venv
-store_screenshots/.venv/bin/pip install -r store_screenshots/requirements.txt
+python3.11 -m venv store_screenshots/.venv
+store_screenshots/.venv/bin/python -m pip install -r store_screenshots/requirements.txt
 store_screenshots/.venv/bin/python store_screenshots/scripts/restore-assets.py
 flutter test test/store_screenshots/capture_test.dart
 cd store_screenshots
