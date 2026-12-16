@@ -30,9 +30,6 @@ Background runtime depends on the OS; force quit does not resume work.
 Android notifications show background progress and let you cancel; notification permission is requested on Android 13+.
 See [CHANGELOG.md](CHANGELOG.md) for details.
 
-On iOS, select photos, tap **Share**, then choose **Compress with minimo**
-in the actions list. Open minimo to continue with your selected photos.
-
 ## Native compression pipeline
 
 ```mermaid
