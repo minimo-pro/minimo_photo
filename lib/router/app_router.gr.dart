@@ -9,9 +9,10 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:auto_route/auto_route.dart' as _i8;
 import 'package:collection/collection.dart' as _i12;
-import 'package:flutter/material.dart' as _i9;
+import 'package:material_ui/material_ui.dart' as _i9;
 import 'package:minimo_photo/features/compression/domain/compression_settings.dart'
     as _i2;
 import 'package:minimo_photo/features/compression/domain/photo_pick_source.dart'
