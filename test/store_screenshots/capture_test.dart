@@ -178,9 +178,11 @@ void _captureScreenshots() {
     )..addFont(rootBundle.load('assets/fonts/Pangolin-Regular.ttf'))).load();
     // Widget tests do not load system fallback fonts automatically.
     await (FontLoader('StoreFallback')..addFont(
-      File('/System/Library/Fonts/Supplemental/Arial Unicode.ttf')
-          .readAsBytes().then(ByteData.sublistView),
-    )).load();
+          File('/System/Library/Fonts/Supplemental/Arial Unicode.ttf')
+              .readAsBytes()
+              .then(ByteData.sublistView),
+        ))
+        .load();
     await (FontLoader(
       'StatusBar',
     )..addFont(rootBundle.load('assets/fonts/Pangolin-Regular.ttf'))).load();
@@ -188,113 +190,118 @@ void _captureScreenshots() {
   setUpAll(() async {
     if (_devices.any((d) => d.folder.contains('duo-'))) {
       await (FontLoader('DuoStatus')..addFont(
-            File(
-              '/System/Library/Fonts/SFNS.ttf',
-            ).readAsBytes().then(ByteData.sublistView),
+            File('/System/Library/Fonts/SFNS.ttf')
+                .readAsBytes()
+                .then(ByteData.sublistView),
           ))
           .load();
     }
   });
-  for (final locale in S.delegate.supportedLocales) {
+  for (final locale in S.supportedLocales) {
     for (final device in _devices) {
-      testWidgets(
-        'capture ${device.folder}/${locale.languageCode}',
-        (tester) async {
-          _locale = locale;
-          tester.view.physicalSize = device.physicalSize;
-          tester.view.devicePixelRatio = device.pixelRatio;
-          tester.view.padding = FakeViewPadding(
-            top: device.padding.top * device.pixelRatio,
-            right: device.padding.right * device.pixelRatio,
-            bottom: device.padding.bottom * device.pixelRatio,
-          );
-          tester.view.viewPadding = tester.view.padding;
-          debugDefaultTargetPlatformOverride = device.platform;
-          addTearDown(() {
-            tester.view.reset();
-            debugDefaultTargetPlatformOverride = null;
-          });
-          await _precacheImages(tester);
-          await _shoot(
-            tester,
-            device,
-            '01-settings',
-            _CompressPage(
-              child: CompressionSettingsView(
-                state: _readyState(),
-                onAddPhotos: () {},
-              ),
-            ),
-          );
-          await _shoot(
-            tester,
-            device,
-            '02-advanced',
-            _CompressPage(
-              child: CompressionSettingsView(
-                state: _readyState(),
-                onAddPhotos: () {},
-              ),
-            ),
-            interact: () async {
-              await tester.tap(find.text(S.current.advancedOptions));
-              await _settle(tester);
-            },
-          );
-          await _shoot(
-            tester,
-            device,
-            '03-progress',
-            _CompressPage(
-              showBack: false,
-              child: CompressionProgressView(state: _processingState()),
-            ),
-          );
-          await _shoot(
-            tester,
-            device,
-            '04-result',
-            _CompressPage(
-              child: CompressionResultView(
-                state: _doneState(),
-                onTryAgain: () {},
-              ),
-            ),
-          );
-          await _shoot(
-            tester,
-            device,
-            '05-compare',
-            _CompressPage(
-              child: CompressionResultView(
-                state: _doneState(),
-                onTryAgain: () {},
-              ),
-            ),
-            interact: () async {
-              await tester.tap(
-                find.byWidgetPredicate(
-                  (w) => w is AppActionButton && w.icon == AppIcons.vs,
-                ),
-              );
-              await _settle(tester);
-            },
-          );
-          await _shoot(
-            tester,
-            device,
-            '09-result-dark',
-            _CompressPage(
-              child: CompressionResultView(
-                state: _doneState(),
-                onTryAgain: () {},
-              ),
-            ),
-            dark: true,
-          );
+      testWidgets('capture ${device.folder}/${locale.languageCode}', (
+        tester,
+      ) async {
+        _locale = locale;
+        tester.view.physicalSize = device.physicalSize;
+        tester.view.devicePixelRatio = device.pixelRatio;
+        tester.view.padding = FakeViewPadding(
+          top: device.padding.top * device.pixelRatio,
+          right: device.padding.right * device.pixelRatio,
+          bottom: device.padding.bottom * device.pixelRatio,
+        );
+        tester.view.viewPadding = tester.view.padding;
+        debugDefaultTargetPlatformOverride = device.platform;
+        addTearDown(() {
+          tester.view.reset();
           debugDefaultTargetPlatformOverride = null;
-        },
-      );
+        });
+        await _precacheImages(tester);
+        await _shoot(
+          tester,
+          device,
+          '01-settings',
+          _CompressPage(
+            child: CompressionSettingsView(
+              state: _readyState(),
+              onAddPhotos: () {},
+            ),
+          ),
+        );
+        await _shoot(
+          tester,
+          device,
+          '02-advanced',
+          _CompressPage(
+            child: CompressionSettingsView(
+              state: _readyState(),
+              onAddPhotos: () {},
+            ),
+          ),
+          interact: () async {
+            await tester.tap(
+              find.text(
+                S
+                    .of(tester.element(find.byType(CompressionSettingsView)))
+                    .advancedOptions,
+              ),
+            );
+            await _settle(tester);
+          },
+        );
+        await _shoot(
+          tester,
+          device,
+          '03-progress',
+          _CompressPage(
+            showBack: false,
+            child: CompressionProgressView(state: _processingState()),
+          ),
+        );
+        await _shoot(
+          tester,
+          device,
+          '04-result',
+          _CompressPage(
+            child: CompressionResultView(
+              state: _doneState(),
+              onTryAgain: () {},
+            ),
+          ),
+        );
+        await _shoot(
+          tester,
+          device,
+          '05-compare',
+          _CompressPage(
+            child: CompressionResultView(
+              state: _doneState(),
+              onTryAgain: () {},
+            ),
+          ),
+          interact: () async {
+            await tester.tap(
+              find.byWidgetPredicate(
+                (w) => w is AppActionButton && w.icon == AppIcons.vs,
+              ),
+            );
+            await _settle(tester);
+          },
+        );
+        await _shoot(
+          tester,
+          device,
+          '09-result-dark',
+          _CompressPage(
+            child: CompressionResultView(
+              state: _doneState(),
+              onTryAgain: () {},
+            ),
+          ),
+          dark: true,
+        );
+        debugDefaultTargetPlatformOverride = null;
+      });
     }
   }
 }
@@ -352,7 +359,7 @@ Future<void> _shoot(
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           locale: _locale,
           builder: (context, child) => Stack(
             children: [

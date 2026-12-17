@@ -37,7 +37,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: const Scaffold(body: BottomFrame()),
       ),
     );
@@ -70,11 +70,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final supportedLocale in S.delegate.supportedLocales) {
+  for (final supportedLocale in S.supportedLocales) {
     final locale = supportedLocale.languageCode;
-    final messages =
-        jsonDecode(File('lib/l10n/intl_$locale.arb').readAsStringSync())
-            as Map<String, dynamic>;
+    final messages = jsonDecode(
+      File('lib/l10n/intl_$locale.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
     testWidgets('share stays accessible at 320x480: $locale', (tester) async {
       var shared = false;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -118,7 +118,9 @@ void main() {
         if (locale != 'en') {
           expect(args['text'], isNot(contains('My results')));
           expect(
-            S.current.failedToShareStatistics,
+            S
+                .of(tester.element(find.byType(BottomFrame)))
+                .failedToShareStatistics,
             messages['failedToShareStatistics'],
           );
         }

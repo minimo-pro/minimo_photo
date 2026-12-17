@@ -69,7 +69,7 @@ void main() {
       MaterialApp(
         theme: AppTheme.light,
         locale: const Locale('ru'),
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         localizationsDelegates: const [
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,

@@ -330,7 +330,7 @@ class _LanguageSheet extends StatelessWidget {
                     title: strings.system,
                     selected: selected == null,
                   ),
-                  for (final locale in S.delegate.supportedLocales)
+                  for (final locale in S.supportedLocales)
                     _LanguageOption(
                       value: locale.languageCode,
                       title:

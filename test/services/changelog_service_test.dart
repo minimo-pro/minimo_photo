@@ -13,7 +13,7 @@ PackageInfo _packageInfo(String version) => PackageInfo(
 
 void main() {
   test('release notes cover every app language', () {
-    for (final locale in S.delegate.supportedLocales) {
+    for (final locale in S.supportedLocales) {
       expect(Language.fromCode(locale.languageCode).code, locale.languageCode);
       for (final (lastSeen, current, count) in [
         ('1.0.3', '1.0.4', 1),
