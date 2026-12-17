@@ -1,3 +1,9 @@
+## [1.1.6]
+
+### Changed
+
+* Maintenance update. Updated Flutter dependencies and Android build tools.
+
 ## [1.1.5]
 
 ### Added

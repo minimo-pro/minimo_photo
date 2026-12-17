@@ -34,6 +34,23 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.1.6': {
+    Language.en: ['we updated the app’s internal components.'],
+    Language.de: ['wir haben die internen komponenten der app aktualisiert.'],
+    Language.es: ['actualizamos los componentes internos de la aplicación.'],
+    Language.fr: [
+      'nous avons mis à jour les composants internes de l’application.',
+    ],
+    Language.hi: ['हमने ऐप के आंतरिक घटकों को अपडेट किया है।'],
+    Language.it: ['abbiamo aggiornato i componenti interni dell’app.'],
+    Language.ja: ['アプリの内部コンポーネントを更新しました。'],
+    Language.ko: ['앱의 내부 구성 요소를 업데이트했습니다.'],
+    Language.nl: ['we hebben de interne onderdelen van de app bijgewerkt.'],
+    Language.pt: ['atualizamos os componentes internos do aplicativo.'],
+    Language.ru: ['обновили внутренние компоненты приложения.'],
+    Language.tr: ['uygulamanın dahili bileşenlerini güncelledik.'],
+    Language.zh: ['已更新应用的内部组件。'],
+  },
   '1.1.5': {
     Language.en: [
       'on ios, you can now send photos to minimo from the actions list in the share menu.',
