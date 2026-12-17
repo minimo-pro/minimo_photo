@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         routerConfig: _appRouter.config(),
         builder: (context, child) {
           // rate_my_app and stupid_simple_sheet still read Theme and

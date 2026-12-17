@@ -10,6 +10,11 @@ Contributions to **minimo (photo)** are welcome: bug reports, fixes, translation
 
 ## Local setup
 
+Android release builds use JDK 21 for the Gradle daemon. Android Lint calls
+`List.removeLast()` during release checks. If Gradle cannot find JDK 21,
+set `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties`
+to your JDK 21 home directory.
+
 Install [Flutter](https://docs.flutter.dev/get-started/install), then run:
 
 ```sh
@@ -23,7 +28,7 @@ flutter run
 
 - Keep the change focused. Do not mix unrelated fixes in one pull request.
 - Follow the existing project structure and Dart style.
-- Update both `lib/l10n/intl_en.arb` and `lib/l10n/intl_ru.arb` when changing user-facing text.
+- Update all 13 `lib/l10n/intl_*.arb` files and run `flutter gen-l10n` when changing user-facing text.
 - Do not edit files under `lib/generated/` by hand.
 - Add or update tests when behavior changes.
 

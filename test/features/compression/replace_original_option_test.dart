@@ -45,7 +45,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: BlocProvider.value(
           value: bloc,
           child: Scaffold(

@@ -2,21 +2,20 @@
 
 ## Supported Locales
 
-| Code | Language | Source |
-|---|---|---|
-| `en` | English | `lib/l10n/intl_en.arb` |
-| `ru` | Russian | `lib/l10n/intl_ru.arb` |
+The app follows the system locale by default. Settings lists the 13 languages
+in `S.supportedLocales` with English first as the fallback.
 
-The default follows the system locale. Users can select English, Russian, or system language in Settings.
+Flutter reads `lib/l10n/intl_*.arb` using `l10n.yaml`. The English template
+`intl_en.arb` defines message keys and placeholder types.
 
 ## Workflow
 
-1. Add the same key to both ARB files.
+1. Add the same key to all 13 ARB files.
 2. Include placeholder metadata where needed.
 3. Run:
 
 ```bash
-dart run intl_utils:generate
+flutter gen-l10n
 ```
 
 4. Run `flutter analyze` and `flutter test`.

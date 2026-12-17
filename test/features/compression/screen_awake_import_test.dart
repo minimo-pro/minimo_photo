@@ -33,7 +33,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         initialRoute: '/compress',
         routes: {
           '/': (_) => const Scaffold(body: Text('start')),
@@ -93,7 +93,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           initialRoute: '/compress',
           routes: {
             '/': (_) => const Scaffold(body: Text('start')),

@@ -1,3 +1,14 @@
+## [Unreleased]
+
+### Fixed
+
+* Show the correct photo count and time remaining in Russian for numbers such as 21 and 101.
+* Run Gradle on JDK 21 to prevent Android Lint from crashing during release builds.
+
+### Changed
+
+* Migrate all 13 languages from `intl_utils` to Flutter’s built-in `gen-l10n` generator.
+
 ## [1.1.6]
 
 ### Changed

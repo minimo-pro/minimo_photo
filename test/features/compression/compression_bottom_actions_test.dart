@@ -15,7 +15,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Scaffold(
           body: CompressionBottomActions(
             onAdd: () => addCalls++,
@@ -48,7 +48,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Scaffold(
           body: CompressionBottomActions(onAdd: () {}, onCompress: null),
         ),
@@ -67,7 +67,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Scaffold(
           body: CompressionBottomActions(
             onAdd: null,

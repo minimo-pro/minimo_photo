@@ -1,1463 +1,1152 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'dart:async';
 
-import 'intl/messages_all.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
 
-// **************************************************************************
-// Generator: Flutter Intl IDE plugin
-// Made by Localizely
-// **************************************************************************
+import 'l10n_de.dart';
+import 'l10n_en.dart';
+import 'l10n_es.dart';
+import 'l10n_fr.dart';
+import 'l10n_hi.dart';
+import 'l10n_it.dart';
+import 'l10n_ja.dart';
+import 'l10n_ko.dart';
+import 'l10n_nl.dart';
+import 'l10n_pt.dart';
+import 'l10n_ru.dart';
+import 'l10n_tr.dart';
+import 'l10n_zh.dart';
 
-// ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
-// ignore_for_file: join_return_with_assignment, prefer_final_in_for_each
-// ignore_for_file: avoid_redundant_argument_values, avoid_escaping_inner_quotes
+// ignore_for_file: type=lint
 
-class S {
-  S();
+/// Callers can lookup localized strings with an instance of S
+/// returned by `S.of(context)`.
+///
+/// Applications need to include `S.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/l10n.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: S.localizationsDelegates,
+///   supportedLocales: S.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the S.supportedLocales
+/// property.
+abstract class S {
+  S(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
-  static S? _current;
-
-  static S get current {
-    assert(
-      _current != null,
-      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
-    );
-    return _current!;
-  }
-
-  static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
-
-  static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false)
-        ? locale.languageCode
-        : locale.toString();
-    final localeName = Intl.canonicalizedLocale(name);
-    return initializeMessages(localeName).then((_) {
-      Intl.defaultLocale = localeName;
-      final instance = S();
-      S._current = instance;
-
-      return instance;
-    });
-  }
+  final String localeName;
 
   static S of(BuildContext context) {
-    final instance = S.maybeOf(context);
-    assert(
-      instance != null,
-      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
-    );
-    return instance!;
-  }
-
-  static S? maybeOf(BuildContext context) {
-    return Localizations.of<S>(context, S);
-  }
-
-  /// `unsaved photos`
-  String get unsavedResultsTitle {
-    return Intl.message(
-      'unsaved photos',
-      name: 'unsavedResultsTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `leave and delete unsaved compressed photos?`
-  String get unsavedResultsExit {
-    return Intl.message(
-      'leave and delete unsaved compressed photos?',
-      name: 'unsavedResultsExit',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `stay`
-  String get stay {
-    return Intl.message('stay', name: 'stay', desc: '', args: []);
-  }
-
-  /// `leave without saving`
-  String get leaveWithoutSaving {
-    return Intl.message(
-      'leave without saving',
-      name: 'leaveWithoutSaving',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `leave`
-  String get leave {
-    return Intl.message('leave', name: 'leave', desc: '', args: []);
-  }
-
-  /// `minimo (photo)`
-  String get appName {
-    return Intl.message('minimo (photo)', name: 'appName', desc: '', args: []);
-  }
-
-  /// `by khlebobul`
-  String get madeByKhlebobul {
-    return Intl.message(
-      'by khlebobul',
-      name: 'madeByKhlebobul',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `skip`
-  String get skip {
-    return Intl.message('skip', name: 'skip', desc: '', args: []);
-  }
-
-  /// `next`
-  String get next {
-    return Intl.message('next', name: 'next', desc: '', args: []);
-  }
-
-  /// `get started`
-  String get getStarted {
-    return Intl.message('get started', name: 'getStarted', desc: '', args: []);
-  }
-
-  /// `pick photos`
-  String get onboardingPickTitle {
-    return Intl.message(
-      'pick photos',
-      name: 'onboardingPickTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `choose one or several photos. minimo works with local files and keeps the originals untouched`
-  String get onboardingPickDescription {
-    return Intl.message(
-      'choose one or several photos. minimo works with local files and keeps the originals untouched',
-      name: 'onboardingPickDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `choose what changes`
-  String get onboardingQualityTitle {
-    return Intl.message(
-      'choose what changes',
-      name: 'onboardingQualityTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `choose a quality preset or adjust dimensions and metadata manually`
-  String get onboardingQualityDescription {
-    return Intl.message(
-      'choose a quality preset or adjust dimensions and metadata manually',
-      name: 'onboardingQualityDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `private by default`
-  String get onboardingSaveTitle {
-    return Intl.message(
-      'private by default',
-      name: 'onboardingSaveTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compression happens on your device. photos are not uploaded anywhere; save the smaller copy when you like the result`
-  String get onboardingSaveDescription {
-    return Intl.message(
-      'compression happens on your device. photos are not uploaded anywhere; save the smaller copy when you like the result',
-      name: 'onboardingSaveDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `todo`
-  String get todo {
-    return Intl.message('todo', name: 'todo', desc: '', args: []);
-  }
-
-  /// `about`
-  String get about {
-    return Intl.message('about', name: 'about', desc: '', args: []);
-  }
-
-  /// `minimo (photo) was born from a simple frustration.\n\nthis project gives everyone a convenient and free way to compress photos directly on a mobile device, save storage and keep the moments that matter.`
-  String get aboutStory {
-    return Intl.message(
-      'minimo (photo) was born from a simple frustration.\n\nthis project gives everyone a convenient and free way to compress photos directly on a mobile device, save storage and keep the moments that matter.',
-      name: 'aboutStory',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `how photo gets smaller`
-  String get howCompressionWorksTitle {
-    return Intl.message(
-      'how photo gets smaller',
-      name: 'howCompressionWorksTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `minimo makes a new copy of your photo and stores it more efficiently. it can reduce image quality or dimensions while keeping the result useful.\n\nlower quality stores fewer tiny details that are hard to notice. smaller dimensions use fewer pixels. both reduce file size.\n\nyour original photo stays untouched, and compression happens on your device.`
-  String get howCompressionWorksBody {
-    return Intl.message(
-      'minimo makes a new copy of your photo and stores it more efficiently. it can reduce image quality or dimensions while keeping the result useful.\n\nlower quality stores fewer tiny details that are hard to notice. smaller dimensions use fewer pixels. both reduce file size.\n\nyour original photo stays untouched, and compression happens on your device.',
-      name: 'howCompressionWorksBody',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `minimo (photo) is open source. explore the code, follow the project or get in touch`
-  String get openSourceNote {
-    return Intl.message(
-      'minimo (photo) is open source. explore the code, follow the project or get in touch',
-      name: 'openSourceNote',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `rate the app`
-  String get rateTheApp {
-    return Intl.message('rate the app', name: 'rateTheApp', desc: '', args: []);
-  }
-
-  /// `share with friends`
-  String get shareWithFriends {
-    return Intl.message(
-      'share with friends',
-      name: 'shareWithFriends',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `report a bug`
-  String get reportBug {
-    return Intl.message('report a bug', name: 'reportBug', desc: '', args: []);
-  }
-
-  /// `Please describe what happened and how to reproduce it.`
-  String get bugReportBody {
-    return Intl.message(
-      'Please describe what happened and how to reproduce it.',
-      name: 'bugReportBody',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `try minimo (photo) — a simple app for making photos smaller on your phone: {url}`
-  String shareAppText(String url) {
-    return Intl.message(
-      'try minimo (photo) — a simple app for making photos smaller on your phone: $url',
-      name: 'shareAppText',
-      desc: '',
-      args: [url],
-    );
-  }
-
-  /// `what's new in {version}`
-  String changelogTitle(String version) {
-    return Intl.message(
-      'what\'s new in $version',
-      name: 'changelogTitle',
-      desc: '',
-      args: [version],
-    );
-  }
-
-  /// `changes from updates you have not seen yet`
-  String get changelogSubtitle {
-    return Intl.message(
-      'changes from updates you have not seen yet',
-      name: 'changelogSubtitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `got it`
-  String get changelogDone {
-    return Intl.message('got it', name: 'changelogDone', desc: '', args: []);
-  }
-
-  /// `project website`
-  String get projectWebsite {
-    return Intl.message(
-      'project website',
-      name: 'projectWebsite',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `github repository`
-  String get githubRepository {
-    return Intl.message(
-      'github repository',
-      name: 'githubRepository',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `x (twitter)`
-  String get xTwitter {
-    return Intl.message('x (twitter)', name: 'xTwitter', desc: '', args: []);
-  }
-
-  /// `my website`
-  String get myWebsite {
-    return Intl.message('my website', name: 'myWebsite', desc: '', args: []);
-  }
-
-  /// `my other apps`
-  String get myOtherApps {
-    return Intl.message(
-      'my other apps',
-      name: 'myOtherApps',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Support minimo with a star on GitHub?`
-  String get githubStarPrompt {
-    return Intl.message(
-      'Support minimo with a star on GitHub?',
-      name: 'githubStarPrompt',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compress videos too?`
-  String get videoAppPromptTitle {
-    return Intl.message(
-      'compress videos too?',
-      name: 'videoAppPromptTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `make videos smaller, right on your phone`
-  String get videoAppDescription {
-    return Intl.message(
-      'make videos smaller, right on your phone',
-      name: 'videoAppDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `website`
-  String get website {
-    return Intl.message('website', name: 'website', desc: '', args: []);
-  }
-
-  /// `email`
-  String get email {
-    return Intl.message('email', name: 'email', desc: '', args: []);
-  }
-
-  /// `email copied`
-  String get emailCopied {
-    return Intl.message(
-      'email copied',
-      name: 'emailCopied',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `settings`
-  String get settings {
-    return Intl.message('settings', name: 'settings', desc: '', args: []);
-  }
-
-  /// `add "{prefix}" prefix`
-  String addPrefix(String prefix) {
-    return Intl.message(
-      'add "$prefix" prefix',
-      name: 'addPrefix',
-      desc: '',
-      args: [prefix],
-    );
-  }
-
-  /// `adds "{prefix}" before the original file name. disabling keeps the original file name`
-  String addPrefixDescription(String prefix) {
-    return Intl.message(
-      'adds "$prefix" before the original file name. disabling keeps the original file name',
-      name: 'addPrefixDescription',
-      desc: '',
-      args: [prefix],
-    );
-  }
-
-  /// `show overheat warning`
-  String get showOverheatWarning {
-    return Intl.message(
-      'show overheat warning',
-      name: 'showOverheatWarning',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `shows a small banner during compression when the device may slow down`
-  String get showOverheatWarningDescription {
-    return Intl.message(
-      'shows a small banner during compression when the device may slow down',
-      name: 'showOverheatWarningDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `save photos to album`
-  String get savePhotosToAlbum {
-    return Intl.message(
-      'save photos to album',
-      name: 'savePhotosToAlbum',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `saves compressed photos to the {album} album instead of recently saved`
-  String savePhotosToAlbumDescription(String album) {
-    return Intl.message(
-      'saves compressed photos to the $album album instead of recently saved',
-      name: 'savePhotosToAlbumDescription',
-      desc: '',
-      args: [album],
-    );
-  }
-
-  /// `how to save`
-  String get saveOptionsTitle {
-    return Intl.message(
-      'how to save',
-      name: 'saveOptionsTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `save as new`
-  String get saveAsNew {
-    return Intl.message('save as new', name: 'saveAsNew', desc: '', args: []);
-  }
-
-  /// `keep the original and save a new gallery photo`
-  String get saveAsNewDescription {
-    return Intl.message(
-      'keep the original and save a new gallery photo',
-      name: 'saveAsNewDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `save beside original`
-  String get saveBesideOriginal {
-    return Intl.message(
-      'save beside original',
-      name: 'saveBesideOriginal',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep the original and copy its gallery date and metadata`
-  String get saveBesideOriginalDescription {
-    return Intl.message(
-      'keep the original and copy its gallery date and metadata',
-      name: 'saveBesideOriginalDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `replace original`
-  String get replaceOriginal {
-    return Intl.message(
-      'replace original',
-      name: 'replaceOriginal',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `save with original metadata, then ask to delete the original`
-  String get replaceOriginalDescription {
-    return Intl.message(
-      'save with original metadata, then ask to delete the original',
-      name: 'replaceOriginalDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep screen awake`
-  String get preventScreenSleep {
-    return Intl.message(
-      'keep screen awake',
-      name: 'preventScreenSleep',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `prevents the screen from sleeping while photos are loading or compressing`
-  String get preventScreenSleepDescription {
-    return Intl.message(
-      'prevents the screen from sleeping while photos are loading or compressing',
-      name: 'preventScreenSleepDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `clear cache`
-  String get clearCache {
-    return Intl.message('clear cache', name: 'clearCache', desc: '', args: []);
-  }
-
-  /// `removes temporary app files. photos saved to your gallery remain untouched`
-  String get clearCacheDescription {
-    return Intl.message(
-      'removes temporary app files. photos saved to your gallery remain untouched',
-      name: 'clearCacheDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `hold the button to clear cache`
-  String get holdToClearCache {
-    return Intl.message(
-      'hold the button to clear cache',
-      name: 'holdToClearCache',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `cache cleared`
-  String get cacheCleared {
-    return Intl.message(
-      'cache cleared',
-      name: 'cacheCleared',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `failed to clear cache`
-  String get cacheClearFailed {
-    return Intl.message(
-      'failed to clear cache',
-      name: 'cacheClearFailed',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `language`
-  String get language {
-    return Intl.message('language', name: 'language', desc: '', args: []);
-  }
-
-  /// `select the language for the app`
-  String get languageDescription {
-    return Intl.message(
-      'select the language for the app',
-      name: 'languageDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `dark theme`
-  String get darkTheme {
-    return Intl.message('dark theme', name: 'darkTheme', desc: '', args: []);
-  }
-
-  /// `use the dark appearance`
-  String get darkThemeDescription {
-    return Intl.message(
-      'use the dark appearance',
-      name: 'darkThemeDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `remove location`
-  String get removeLocation {
-    return Intl.message(
-      'remove location',
-      name: 'removeLocation',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `remove location from saved photos while keeping other metadata`
-  String get removeLocationDescription {
-    return Intl.message(
-      'remove location from saved photos while keeping other metadata',
-      name: 'removeLocationDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `system`
-  String get system {
-    return Intl.message('system', name: 'system', desc: '', args: []);
-  }
-
-  /// `english`
-  String get english {
-    return Intl.message('english', name: 'english', desc: '', args: []);
-  }
-
-  /// `русский`
-  String get russian {
-    return Intl.message('русский', name: 'russian', desc: '', args: []);
-  }
-
-  /// `compression can slow down if your device gets hot`
-  String get overheatWarning {
-    return Intl.message(
-      'compression can slow down if your device gets hot',
-      name: 'overheatWarning',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep minimo open until compression finishes. your phone may pause the app if you switch away`
-  String get backgroundCompressionWarning {
-    return Intl.message(
-      'keep minimo open until compression finishes. your phone may pause the app if you switch away',
-      name: 'backgroundCompressionWarning',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `quality`
-  String get quality {
-    return Intl.message('quality', name: 'quality', desc: '', args: []);
-  }
-
-  /// `resolution`
-  String get resolution {
-    return Intl.message('resolution', name: 'resolution', desc: '', args: []);
-  }
-
-  /// `high`
-  String get high {
-    return Intl.message('high', name: 'high', desc: '', args: []);
-  }
-
-  /// `good`
-  String get good {
-    return Intl.message('good', name: 'good', desc: '', args: []);
-  }
-
-  /// `medium`
-  String get medium {
-    return Intl.message('medium', name: 'medium', desc: '', args: []);
-  }
-
-  /// `low`
-  String get low {
-    return Intl.message('low', name: 'low', desc: '', args: []);
-  }
-
-  /// `small`
-  String get small {
-    return Intl.message('small', name: 'small', desc: '', args: []);
-  }
-
-  /// `reduce dimensions for the biggest size savings`
-  String get resolutionDescription {
-    return Intl.message(
-      'reduce dimensions for the biggest size savings',
-      name: 'resolutionDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `photo quality`
-  String get detailLevel {
-    return Intl.message(
-      'photo quality',
-      name: 'detailLevel',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `set a target quality or let the quality preset choose it`
-  String get detailLevelDescription {
-    return Intl.message(
-      'set a target quality or let the quality preset choose it',
-      name: 'detailLevelDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `auto`
-  String get automatic {
-    return Intl.message('auto', name: 'automatic', desc: '', args: []);
-  }
-
-  /// `image dimensions`
-  String get resize {
-    return Intl.message('image dimensions', name: 'resize', desc: '', args: []);
-  }
-
-  /// `limit the longest image side; smaller dimensions save more space`
-  String get resizeDescription {
-    return Intl.message(
-      'limit the longest image side; smaller dimensions save more space',
-      name: 'resizeDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `output format`
-  String get outputFormat {
-    return Intl.message(
-      'output format',
-      name: 'outputFormat',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `jpeg works everywhere; heic can be smaller but may fall back to jpeg`
-  String get outputFormatDescription {
-    return Intl.message(
-      'jpeg works everywhere; heic can be smaller but may fall back to jpeg',
-      name: 'outputFormatDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `metadatamode`
-  String get metadataMode {
-    return Intl.message(
-      'metadatamode',
-      name: 'metadataMode',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep camera and EXIF information when supported, or remove it`
-  String get metadataModeDescription {
-    return Intl.message(
-      'keep camera and EXIF information when supported, or remove it',
-      name: 'metadataModeDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep metadata`
-  String get keepMetadataLegacy {
-    return Intl.message(
-      'keep metadata',
-      name: 'keepMetadataLegacy',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `strip metadata`
-  String get stripMetadata {
-    return Intl.message(
-      'strip metadata',
-      name: 'stripMetadata',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `original`
-  String get original {
-    return Intl.message('original', name: 'original', desc: '', args: []);
-  }
-
-  /// `compressed`
-  String get compressed {
-    return Intl.message('compressed', name: 'compressed', desc: '', args: []);
-  }
-
-  /// `simple`
-  String get simpleOptions {
-    return Intl.message('simple', name: 'simpleOptions', desc: '', args: []);
-  }
-
-  /// `advanced`
-  String get advancedOptions {
-    return Intl.message(
-      'advanced',
-      name: 'advancedOptions',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `quality will be reduced to save space`
-  String get qualityReducedDescription {
-    return Intl.message(
-      'quality will be reduced to save space',
-      name: 'qualityReducedDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `resolution will be reduced to hd`
-  String get resolutionReducedHdDescription {
-    return Intl.message(
-      'resolution will be reduced to hd',
-      name: 'resolutionReducedHdDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `resolution will be reduced to sd`
-  String get resolutionReducedSdDescription {
-    return Intl.message(
-      'resolution will be reduced to sd',
-      name: 'resolutionReducedSdDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `better`
-  String get better {
-    return Intl.message('better', name: 'better', desc: '', args: []);
-  }
-
-  /// `smaller`
-  String get smaller {
-    return Intl.message('smaller', name: 'smaller', desc: '', args: []);
-  }
-
-  /// `try another mode — this won't make it smaller`
-  String get noSavingsHint {
-    return Intl.message(
-      'try another mode — this won\'t make it smaller',
-      name: 'noSavingsHint',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compress`
-  String get compress {
-    return Intl.message('compress', name: 'compress', desc: '', args: []);
-  }
-
-  /// `compressing...`
-  String get compressing {
-    return Intl.message(
-      'compressing...',
-      name: 'compressing',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `cancel`
-  String get cancel {
-    return Intl.message('cancel', name: 'cancel', desc: '', args: []);
-  }
-
-  /// `hold the button to cancel compression`
-  String get holdToCancelCompression {
-    return Intl.message(
-      'hold the button to cancel compression',
-      name: 'holdToCancelCompression',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compression cancelled`
-  String get compressionCancelled {
-    return Intl.message(
-      'compression cancelled',
-      name: 'compressionCancelled',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `estimating time remaining...`
-  String get estimatingTimeRemaining {
-    return Intl.message(
-      'estimating time remaining...',
-      name: 'estimatingTimeRemaining',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `{count, plural, =1{about 1 second left} other{about {count} seconds left}}`
-  String secondsRemaining(int count) {
-    return Intl.plural(
-      count,
-      one: 'about 1 second left',
-      other: 'about $count seconds left',
-      name: 'secondsRemaining',
-      desc: '',
-      args: [count],
-    );
-  }
-
-  /// `{count, plural, =1{about 1 minute left} other{about {count} minutes left}}`
-  String minutesRemaining(int count) {
-    return Intl.plural(
-      count,
-      one: 'about 1 minute left',
-      other: 'about $count minutes left',
-      name: 'minutesRemaining',
-      desc: '',
-      args: [count],
-    );
-  }
-
-  /// `from gallery`
-  String get pickFromGallery {
-    return Intl.message(
-      'from gallery',
-      name: 'pickFromGallery',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `from files`
-  String get pickFromFiles {
-    return Intl.message(
-      'from files',
-      name: 'pickFromFiles',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `loading photos...`
-  String get loadingPhotos {
-    return Intl.message(
-      'loading photos...',
-      name: 'loadingPhotos',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `downloading from cloud storage or copying large files may take longer`
-  String get loadingManyPhotosHint {
-    return Intl.message(
-      'downloading from cloud storage or copying large files may take longer',
-      name: 'loadingManyPhotosHint',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `choose a photo file`
-  String get failedToPickPhotos {
-    return Intl.message(
-      'choose a photo file',
-      name: 'failedToPickPhotos',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compression complete`
-  String get compressionComplete {
-    return Intl.message(
-      'compression complete',
-      name: 'compressionComplete',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compression completed`
-  String get compressionCompleted {
-    return Intl.message(
-      'compression completed',
-      name: 'compressionCompleted',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compression failed`
-  String get compressionFailed {
-    return Intl.message(
-      'compression failed',
-      name: 'compressionFailed',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `we couldn't compress this photo. try again or choose another one.`
-  String get compressionFailedDescription {
-    return Intl.message(
-      'we couldn\'t compress this photo. try again or choose another one.',
-      name: 'compressionFailedDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `no useful savings`
-  String get alreadyOptimized {
-    return Intl.message(
-      'no useful savings',
-      name: 'alreadyOptimized',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `these settings did not reduce the file by at least 10%. try lower quality or dimensions.`
-  String get alreadyOptimizedDescription {
-    return Intl.message(
-      'these settings did not reduce the file by at least 10%. try lower quality or dimensions.',
-      name: 'alreadyOptimizedDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `try again`
-  String get tryAgain {
-    return Intl.message('try again', name: 'tryAgain', desc: '', args: []);
-  }
-
-  /// `you saved {size}`
-  String youSavedSize(String size) {
-    return Intl.message(
-      'you saved $size',
-      name: 'youSavedSize',
-      desc: '',
-      args: [size],
-    );
-  }
-
-  /// `share`
-  String get share {
-    return Intl.message('share', name: 'share', desc: '', args: []);
-  }
-
-  /// `share or save to…`
-  String get shareOrSave {
-    return Intl.message(
-      'share or save to…',
-      name: 'shareOrSave',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `compare`
-  String get comparePhotos {
-    return Intl.message('compare', name: 'comparePhotos', desc: '', args: []);
-  }
-
-  /// `before`
-  String get originalPhoto {
-    return Intl.message('before', name: 'originalPhoto', desc: '', args: []);
-  }
-
-  /// `after`
-  String get compressedPhoto {
-    return Intl.message('after', name: 'compressedPhoto', desc: '', args: []);
-  }
-
-  /// `heic wasn't available, so this photo was saved as jpeg`
-  String get formatFallbackNotice {
-    return Intl.message(
-      'heic wasn\'t available, so this photo was saved as jpeg',
-      name: 'formatFallbackNotice',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `preview unavailable`
-  String get photoPreviewUnavailable {
-    return Intl.message(
-      'preview unavailable',
-      name: 'photoPreviewUnavailable',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `save`
-  String get save {
-    return Intl.message('save', name: 'save', desc: '', args: []);
-  }
-
-  /// `saved`
-  String get saved {
-    return Intl.message('saved', name: 'saved', desc: '', args: []);
-  }
-
-  /// `hold the button to delete originals`
-  String get holdToDeleteOriginals {
-    return Intl.message(
-      'hold the button to delete originals',
-      name: 'holdToDeleteOriginals',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `couldn't share the photos. try again`
-  String get failedToShare {
-    return Intl.message(
-      'couldn\'t share the photos. try again',
-      name: 'failedToShare',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `saved {saved} photo(s) and deleted {deleted} original(s)`
-  String savedPhotosAndDeletedOriginals(int saved, int deleted) {
-    return Intl.message(
-      'saved $saved photo(s) and deleted $deleted original(s)',
-      name: 'savedPhotosAndDeletedOriginals',
-      desc: '',
-      args: [saved, deleted],
-    );
-  }
-
-  /// `photos saved, but some originals could not be deleted: {error}`
-  String savedButOriginalsNotDeleted(String error) {
-    return Intl.message(
-      'photos saved, but some originals could not be deleted: $error',
-      name: 'savedButOriginalsNotDeleted',
-      desc: '',
-      args: [error],
-    );
-  }
-
-  /// `photos saved with some issues: {error}`
-  String savedWithWarnings(String error) {
-    return Intl.message(
-      'photos saved with some issues: $error',
-      name: 'savedWithWarnings',
-      desc: '',
-      args: [error],
-    );
-  }
-
-  /// `some gallery metadata could not be copied`
-  String get metadataPreservationIncomplete {
-    return Intl.message(
-      'some gallery metadata could not be copied',
-      name: 'metadataPreservationIncomplete',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `some originals could not be deleted`
-  String get originalDeletionFailed {
-    return Intl.message(
-      'some originals could not be deleted',
-      name: 'originalDeletionFailed',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `waiting`
-  String get waiting {
-    return Intl.message('waiting', name: 'waiting', desc: '', args: []);
-  }
-
-  /// `failed`
-  String get failed {
-    return Intl.message('failed', name: 'failed', desc: '', args: []);
-  }
-
-  /// `photo {current} of {total}`
-  String photoProgress(int current, int total) {
-    return Intl.message(
-      'photo $current of $total',
-      name: 'photoProgress',
-      desc: '',
-      args: [current, total],
-    );
-  }
-
-  /// `{completed} of {total} photos compressed`
-  String photosCompressed(int completed, int total) {
-    return Intl.message(
-      '$completed of $total photos compressed',
-      name: 'photosCompressed',
-      desc: '',
-      args: [completed, total],
-    );
-  }
-
-  /// `{count, plural, =1{save 1 photo} other{save {count} photos}}`
-  String savePhotos(int count) {
-    return Intl.plural(
-      count,
-      one: 'save 1 photo',
-      other: 'save $count photos',
-      name: 'savePhotos',
-      desc: '',
-      args: [count],
-    );
-  }
-
-  /// `{count, plural, =1{saved 1 photo to gallery} other{saved {count} photos to gallery}}`
-  String savedPhotosToGallery(int count) {
-    return Intl.plural(
-      count,
-      one: 'saved 1 photo to gallery',
-      other: 'saved $count photos to gallery',
-      name: 'savedPhotosToGallery',
-      desc: '',
-      args: [count],
-    );
-  }
-
-  /// `couldn't save the photos. try again`
-  String get failedToSave {
-    return Intl.message(
-      'couldn\'t save the photos. try again',
-      name: 'failedToSave',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep detail and original dimensions`
-  String get photoQualityHighDescription {
-    return Intl.message(
-      'keep detail and original dimensions',
-      name: 'photoQualityHighDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `balanced quality and file size`
-  String get photoQualityMediumDescription {
-    return Intl.message(
-      'balanced quality and file size',
-      name: 'photoQualityMediumDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `smaller files for sharing`
-  String get photoQualityLowDescription {
-    return Intl.message(
-      'smaller files for sharing',
-      name: 'photoQualityLowDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `higher quality keeps more detail and creates a larger file`
-  String get photoQualityDescription {
-    return Intl.message(
-      'higher quality keeps more detail and creates a larger file',
-      name: 'photoQualityDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `maximum dimension`
-  String get maximumDimension {
-    return Intl.message(
-      'maximum dimension',
-      name: 'maximumDimension',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `limit the longest image side; smaller values save more space`
-  String get maximumDimensionDescription {
-    return Intl.message(
-      'limit the longest image side; smaller values save more space',
-      name: 'maximumDimensionDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `metadata`
-  String get keepMetadata {
-    return Intl.message('metadata', name: 'keepMetadata', desc: '', args: []);
-  }
-
-  /// `preserve camera and exif information when supported`
-  String get keepMetadataDescription {
-    return Intl.message(
-      'preserve camera and exif information when supported',
-      name: 'keepMetadataDescription',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `keep exif metadata`
-  String get keepExif {
-    return Intl.message(
-      'keep exif metadata',
-      name: 'keepExif',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `statistics`
-  String get statistics {
-    return Intl.message('statistics', name: 'statistics', desc: '', args: []);
-  }
-
-  /// `photos compressed`
-  String get photosCompressedStat {
-    return Intl.message(
-      'photos compressed',
-      name: 'photosCompressedStat',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `space saved`
-  String get spaceSavedStat {
-    return Intl.message(
-      'space saved',
-      name: 'spaceSavedStat',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `statistics are stored locally on this device.`
-  String get statisticsSinceVersion {
-    return Intl.message(
-      'statistics are stored locally on this device.',
-      name: 'statisticsSinceVersion',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `My results in minimo (photo): photos compressed — {count}, space saved — {size}. More room for new memories!\n\nTry minimo (photo) and free up space on your phone: https://minimo-photo.vercel.app`
-  String shareStatisticsText(int count, String size) {
-    return Intl.message(
-      'My results in minimo (photo): photos compressed — $count, space saved — $size. More room for new memories!\n\nTry minimo (photo) and free up space on your phone: https://minimo-photo.vercel.app',
-      name: 'shareStatisticsText',
-      desc: '',
-      args: [count, size],
-    );
-  }
-
-  /// `couldn't share statistics. try again`
-  String get failedToShareStatistics {
-    return Intl.message(
-      'couldn\'t share statistics. try again',
-      name: 'failedToShareStatistics',
-      desc: '',
-      args: [],
-    );
-  }
+    return Localizations.of<S>(context, S)!;
+  }
+
+  static const LocalizationsDelegate<S> delegate = _SDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('de'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('nl'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('tr'),
+    Locale('zh'),
+  ];
+
+  /// No description provided for @unsavedResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'unsaved photos'**
+  String get unsavedResultsTitle;
+
+  /// No description provided for @unsavedResultsExit.
+  ///
+  /// In en, this message translates to:
+  /// **'leave and delete unsaved compressed photos?'**
+  String get unsavedResultsExit;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'stay'**
+  String get stay;
+
+  /// No description provided for @leaveWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'leave without saving'**
+  String get leaveWithoutSaving;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'leave'**
+  String get leave;
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'minimo (photo)'**
+  String get appName;
+
+  /// No description provided for @madeByKhlebobul.
+  ///
+  /// In en, this message translates to:
+  /// **'by khlebobul'**
+  String get madeByKhlebobul;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'get started'**
+  String get getStarted;
+
+  /// No description provided for @onboardingPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'pick photos'**
+  String get onboardingPickTitle;
+
+  /// No description provided for @onboardingPickDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'choose one or several photos. minimo works with local files and keeps the originals untouched'**
+  String get onboardingPickDescription;
+
+  /// No description provided for @onboardingQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'choose what changes'**
+  String get onboardingQualityTitle;
+
+  /// No description provided for @onboardingQualityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'choose a quality preset or adjust dimensions and metadata manually'**
+  String get onboardingQualityDescription;
+
+  /// No description provided for @onboardingSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'private by default'**
+  String get onboardingSaveTitle;
+
+  /// No description provided for @onboardingSaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'compression happens on your device. photos are not uploaded anywhere; save the smaller copy when you like the result'**
+  String get onboardingSaveDescription;
+
+  /// No description provided for @todo.
+  ///
+  /// In en, this message translates to:
+  /// **'todo'**
+  String get todo;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'about'**
+  String get about;
+
+  /// No description provided for @aboutStory.
+  ///
+  /// In en, this message translates to:
+  /// **'minimo (photo) was born from a simple frustration.\n\nthis project gives everyone a convenient and free way to compress photos directly on a mobile device, save storage and keep the moments that matter.'**
+  String get aboutStory;
+
+  /// No description provided for @howCompressionWorksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'how photo gets smaller'**
+  String get howCompressionWorksTitle;
+
+  /// No description provided for @howCompressionWorksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'minimo makes a new copy of your photo and stores it more efficiently. it can reduce image quality or dimensions while keeping the result useful.\n\nlower quality stores fewer tiny details that are hard to notice. smaller dimensions use fewer pixels. both reduce file size.\n\nyour original photo stays untouched, and compression happens on your device.'**
+  String get howCompressionWorksBody;
+
+  /// No description provided for @openSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'minimo (photo) is open source. explore the code, follow the project or get in touch'**
+  String get openSourceNote;
+
+  /// No description provided for @rateTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'rate the app'**
+  String get rateTheApp;
+
+  /// No description provided for @shareWithFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'share with friends'**
+  String get shareWithFriends;
+
+  /// No description provided for @reportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'report a bug'**
+  String get reportBug;
+
+  /// No description provided for @bugReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe what happened and how to reproduce it.'**
+  String get bugReportBody;
+
+  /// No description provided for @shareAppText.
+  ///
+  /// In en, this message translates to:
+  /// **'try minimo (photo) — a simple app for making photos smaller on your phone: {url}'**
+  String shareAppText(String url);
+
+  /// No description provided for @changelogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'what\'s new in {version}'**
+  String changelogTitle(String version);
+
+  /// No description provided for @changelogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'changes from updates you have not seen yet'**
+  String get changelogSubtitle;
+
+  /// No description provided for @changelogDone.
+  ///
+  /// In en, this message translates to:
+  /// **'got it'**
+  String get changelogDone;
+
+  /// No description provided for @projectWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'project website'**
+  String get projectWebsite;
+
+  /// No description provided for @githubRepository.
+  ///
+  /// In en, this message translates to:
+  /// **'github repository'**
+  String get githubRepository;
+
+  /// No description provided for @xTwitter.
+  ///
+  /// In en, this message translates to:
+  /// **'x (twitter)'**
+  String get xTwitter;
+
+  /// No description provided for @myWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'my website'**
+  String get myWebsite;
+
+  /// No description provided for @myOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'my other apps'**
+  String get myOtherApps;
+
+  /// No description provided for @githubStarPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Support minimo with a star on GitHub?'**
+  String get githubStarPrompt;
+
+  /// No description provided for @videoAppPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'compress videos too?'**
+  String get videoAppPromptTitle;
+
+  /// No description provided for @videoAppDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'make videos smaller, right on your phone'**
+  String get videoAppDescription;
+
+  /// No description provided for @website.
+  ///
+  /// In en, this message translates to:
+  /// **'website'**
+  String get website;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'email'**
+  String get email;
+
+  /// No description provided for @emailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'email copied'**
+  String get emailCopied;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'settings'**
+  String get settings;
+
+  /// No description provided for @addPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'add \"{prefix}\" prefix'**
+  String addPrefix(String prefix);
+
+  /// No description provided for @addPrefixDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'adds \"{prefix}\" before the original file name. disabling keeps the original file name'**
+  String addPrefixDescription(String prefix);
+
+  /// No description provided for @showOverheatWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'show overheat warning'**
+  String get showOverheatWarning;
+
+  /// No description provided for @showOverheatWarningDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'shows a small banner during compression when the device may slow down'**
+  String get showOverheatWarningDescription;
+
+  /// No description provided for @savePhotosToAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'save photos to album'**
+  String get savePhotosToAlbum;
+
+  /// No description provided for @savePhotosToAlbumDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'saves compressed photos to the {album} album instead of recently saved'**
+  String savePhotosToAlbumDescription(String album);
+
+  /// No description provided for @saveOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'how to save'**
+  String get saveOptionsTitle;
+
+  /// No description provided for @saveAsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'save as new'**
+  String get saveAsNew;
+
+  /// No description provided for @saveAsNewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'keep the original and save a new gallery photo'**
+  String get saveAsNewDescription;
+
+  /// No description provided for @saveBesideOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'save beside original'**
+  String get saveBesideOriginal;
+
+  /// No description provided for @saveBesideOriginalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'keep the original and copy its gallery date and metadata'**
+  String get saveBesideOriginalDescription;
+
+  /// No description provided for @replaceOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'replace original'**
+  String get replaceOriginal;
+
+  /// No description provided for @replaceOriginalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'save with original metadata, then ask to delete the original'**
+  String get replaceOriginalDescription;
+
+  /// No description provided for @preventScreenSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'keep screen awake'**
+  String get preventScreenSleep;
+
+  /// No description provided for @preventScreenSleepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'prevents the screen from sleeping while photos are loading or compressing'**
+  String get preventScreenSleepDescription;
+
+  /// No description provided for @clearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'clear cache'**
+  String get clearCache;
+
+  /// No description provided for @clearCacheDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'removes temporary app files. photos saved to your gallery remain untouched'**
+  String get clearCacheDescription;
+
+  /// No description provided for @holdToClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'hold the button to clear cache'**
+  String get holdToClearCache;
+
+  /// No description provided for @cacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'cache cleared'**
+  String get cacheCleared;
+
+  /// No description provided for @cacheClearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'failed to clear cache'**
+  String get cacheClearFailed;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'language'**
+  String get language;
+
+  /// No description provided for @languageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'select the language for the app'**
+  String get languageDescription;
+
+  /// No description provided for @darkTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'dark theme'**
+  String get darkTheme;
+
+  /// No description provided for @darkThemeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'use the dark appearance'**
+  String get darkThemeDescription;
+
+  /// No description provided for @removeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'remove location'**
+  String get removeLocation;
+
+  /// No description provided for @removeLocationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'remove location from saved photos while keeping other metadata'**
+  String get removeLocationDescription;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'system'**
+  String get system;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'english'**
+  String get english;
+
+  /// No description provided for @russian.
+  ///
+  /// In en, this message translates to:
+  /// **'русский'**
+  String get russian;
+
+  /// No description provided for @overheatWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'compression can slow down if your device gets hot'**
+  String get overheatWarning;
+
+  /// No description provided for @backgroundCompressionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'keep minimo open until compression finishes. your phone may pause the app if you switch away'**
+  String get backgroundCompressionWarning;
+
+  /// No description provided for @quality.
+  ///
+  /// In en, this message translates to:
+  /// **'quality'**
+  String get quality;
+
+  /// No description provided for @resolution.
+  ///
+  /// In en, this message translates to:
+  /// **'resolution'**
+  String get resolution;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'high'**
+  String get high;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'good'**
+  String get good;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'medium'**
+  String get medium;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'low'**
+  String get low;
+
+  /// No description provided for @small.
+  ///
+  /// In en, this message translates to:
+  /// **'small'**
+  String get small;
+
+  /// No description provided for @resolutionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'reduce dimensions for the biggest size savings'**
+  String get resolutionDescription;
+
+  /// No description provided for @detailLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'photo quality'**
+  String get detailLevel;
+
+  /// No description provided for @detailLevelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'set a target quality or let the quality preset choose it'**
+  String get detailLevelDescription;
+
+  /// No description provided for @automatic.
+  ///
+  /// In en, this message translates to:
+  /// **'auto'**
+  String get automatic;
+
+  /// No description provided for @resize.
+  ///
+  /// In en, this message translates to:
+  /// **'image dimensions'**
+  String get resize;
+
+  /// No description provided for @resizeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'limit the longest image side; smaller dimensions save more space'**
+  String get resizeDescription;
+
+  /// No description provided for @outputFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'output format'**
+  String get outputFormat;
+
+  /// No description provided for @outputFormatDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'jpeg works everywhere; heic can be smaller but may fall back to jpeg'**
+  String get outputFormatDescription;
+
+  /// No description provided for @metadataMode.
+  ///
+  /// In en, this message translates to:
+  /// **'metadatamode'**
+  String get metadataMode;
+
+  /// No description provided for @metadataModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'keep camera and EXIF information when supported, or remove it'**
+  String get metadataModeDescription;
+
+  /// No description provided for @keepMetadataLegacy.
+  ///
+  /// In en, this message translates to:
+  /// **'keep metadata'**
+  String get keepMetadataLegacy;
+
+  /// No description provided for @stripMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'strip metadata'**
+  String get stripMetadata;
+
+  /// No description provided for @original.
+  ///
+  /// In en, this message translates to:
+  /// **'original'**
+  String get original;
+
+  /// No description provided for @compressed.
+  ///
+  /// In en, this message translates to:
+  /// **'compressed'**
+  String get compressed;
+
+  /// No description provided for @simpleOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'simple'**
+  String get simpleOptions;
+
+  /// No description provided for @advancedOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'advanced'**
+  String get advancedOptions;
+
+  /// No description provided for @qualityReducedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'quality will be reduced to save space'**
+  String get qualityReducedDescription;
+
+  /// No description provided for @resolutionReducedHdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'resolution will be reduced to hd'**
+  String get resolutionReducedHdDescription;
+
+  /// No description provided for @resolutionReducedSdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'resolution will be reduced to sd'**
+  String get resolutionReducedSdDescription;
+
+  /// No description provided for @better.
+  ///
+  /// In en, this message translates to:
+  /// **'better'**
+  String get better;
+
+  /// No description provided for @smaller.
+  ///
+  /// In en, this message translates to:
+  /// **'smaller'**
+  String get smaller;
+
+  /// No description provided for @noSavingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'try another mode — this won\'t make it smaller'**
+  String get noSavingsHint;
+
+  /// No description provided for @compress.
+  ///
+  /// In en, this message translates to:
+  /// **'compress'**
+  String get compress;
+
+  /// No description provided for @compressing.
+  ///
+  /// In en, this message translates to:
+  /// **'compressing...'**
+  String get compressing;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'cancel'**
+  String get cancel;
+
+  /// No description provided for @holdToCancelCompression.
+  ///
+  /// In en, this message translates to:
+  /// **'hold the button to cancel compression'**
+  String get holdToCancelCompression;
+
+  /// No description provided for @compressionCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'compression cancelled'**
+  String get compressionCancelled;
+
+  /// No description provided for @estimatingTimeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'estimating time remaining...'**
+  String get estimatingTimeRemaining;
+
+  /// No description provided for @secondsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{about 1 second left} other{about {count} seconds left}}'**
+  String secondsRemaining(int count);
+
+  /// No description provided for @minutesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{about 1 minute left} other{about {count} minutes left}}'**
+  String minutesRemaining(int count);
+
+  /// No description provided for @pickFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'from gallery'**
+  String get pickFromGallery;
+
+  /// No description provided for @pickFromFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'from files'**
+  String get pickFromFiles;
+
+  /// No description provided for @loadingPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'loading photos...'**
+  String get loadingPhotos;
+
+  /// No description provided for @loadingManyPhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'downloading from cloud storage or copying large files may take longer'**
+  String get loadingManyPhotosHint;
+
+  /// No description provided for @failedToPickPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'choose a photo file'**
+  String get failedToPickPhotos;
+
+  /// No description provided for @compressionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'compression complete'**
+  String get compressionComplete;
+
+  /// No description provided for @compressionCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'compression completed'**
+  String get compressionCompleted;
+
+  /// No description provided for @compressionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'compression failed'**
+  String get compressionFailed;
+
+  /// No description provided for @compressionFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'we couldn\'t compress this photo. try again or choose another one.'**
+  String get compressionFailedDescription;
+
+  /// No description provided for @alreadyOptimized.
+  ///
+  /// In en, this message translates to:
+  /// **'no useful savings'**
+  String get alreadyOptimized;
+
+  /// No description provided for @alreadyOptimizedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'these settings did not reduce the file by at least 10%. try lower quality or dimensions.'**
+  String get alreadyOptimizedDescription;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'try again'**
+  String get tryAgain;
+
+  /// No description provided for @youSavedSize.
+  ///
+  /// In en, this message translates to:
+  /// **'you saved {size}'**
+  String youSavedSize(String size);
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'share'**
+  String get share;
+
+  /// No description provided for @shareOrSave.
+  ///
+  /// In en, this message translates to:
+  /// **'share or save to…'**
+  String get shareOrSave;
+
+  /// No description provided for @comparePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'compare'**
+  String get comparePhotos;
+
+  /// No description provided for @originalPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'before'**
+  String get originalPhoto;
+
+  /// No description provided for @compressedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'after'**
+  String get compressedPhoto;
+
+  /// No description provided for @formatFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'heic wasn\'t available, so this photo was saved as jpeg'**
+  String get formatFallbackNotice;
+
+  /// No description provided for @photoPreviewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'preview unavailable'**
+  String get photoPreviewUnavailable;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'save'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'saved'**
+  String get saved;
+
+  /// No description provided for @holdToDeleteOriginals.
+  ///
+  /// In en, this message translates to:
+  /// **'hold the button to delete originals'**
+  String get holdToDeleteOriginals;
+
+  /// No description provided for @failedToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn\'t share the photos. try again'**
+  String get failedToShare;
+
+  /// No description provided for @savedPhotosAndDeletedOriginals.
+  ///
+  /// In en, this message translates to:
+  /// **'saved {saved} photo(s) and deleted {deleted} original(s)'**
+  String savedPhotosAndDeletedOriginals(int saved, int deleted);
+
+  /// No description provided for @savedButOriginalsNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'photos saved, but some originals could not be deleted: {error}'**
+  String savedButOriginalsNotDeleted(String error);
+
+  /// No description provided for @savedWithWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'photos saved with some issues: {error}'**
+  String savedWithWarnings(String error);
+
+  /// No description provided for @metadataPreservationIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'some gallery metadata could not be copied'**
+  String get metadataPreservationIncomplete;
+
+  /// No description provided for @originalDeletionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'some originals could not be deleted'**
+  String get originalDeletionFailed;
+
+  /// No description provided for @waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting'**
+  String get waiting;
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'failed'**
+  String get failed;
+
+  /// No description provided for @photoProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'photo {current} of {total}'**
+  String photoProgress(int current, int total);
+
+  /// No description provided for @photosCompressed.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} photos compressed'**
+  String photosCompressed(int completed, int total);
+
+  /// No description provided for @savePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{save 1 photo} other{save {count} photos}}'**
+  String savePhotos(int count);
+
+  /// No description provided for @savedPhotosToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{saved 1 photo to gallery} other{saved {count} photos to gallery}}'**
+  String savedPhotosToGallery(int count);
+
+  /// No description provided for @failedToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn\'t save the photos. try again'**
+  String get failedToSave;
+
+  /// No description provided for @photoQualityHighDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'keep detail and original dimensions'**
+  String get photoQualityHighDescription;
+
+  /// No description provided for @photoQualityMediumDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'balanced quality and file size'**
+  String get photoQualityMediumDescription;
+
+  /// No description provided for @photoQualityLowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'smaller files for sharing'**
+  String get photoQualityLowDescription;
+
+  /// No description provided for @photoQualityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'higher quality keeps more detail and creates a larger file'**
+  String get photoQualityDescription;
+
+  /// No description provided for @maximumDimension.
+  ///
+  /// In en, this message translates to:
+  /// **'maximum dimension'**
+  String get maximumDimension;
+
+  /// No description provided for @maximumDimensionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'limit the longest image side; smaller values save more space'**
+  String get maximumDimensionDescription;
+
+  /// No description provided for @keepMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'metadata'**
+  String get keepMetadata;
+
+  /// No description provided for @keepMetadataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'preserve camera and exif information when supported'**
+  String get keepMetadataDescription;
+
+  /// No description provided for @keepExif.
+  ///
+  /// In en, this message translates to:
+  /// **'keep exif metadata'**
+  String get keepExif;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'statistics'**
+  String get statistics;
+
+  /// No description provided for @photosCompressedStat.
+  ///
+  /// In en, this message translates to:
+  /// **'photos compressed'**
+  String get photosCompressedStat;
+
+  /// No description provided for @spaceSavedStat.
+  ///
+  /// In en, this message translates to:
+  /// **'space saved'**
+  String get spaceSavedStat;
+
+  /// No description provided for @statisticsSinceVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'statistics are stored locally on this device.'**
+  String get statisticsSinceVersion;
+
+  /// No description provided for @shareStatisticsText.
+  ///
+  /// In en, this message translates to:
+  /// **'My results in minimo (photo): photos compressed — {count}, space saved — {size}. More room for new memories!\n\nTry minimo (photo) and free up space on your phone: https://minimo-photo.vercel.app'**
+  String shareStatisticsText(int count, String size);
+
+  /// No description provided for @failedToShareStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn\'t share statistics. try again'**
+  String get failedToShareStatistics;
 }
 
-class AppLocalizationDelegate extends LocalizationsDelegate<S> {
-  const AppLocalizationDelegate();
+class _SDelegate extends LocalizationsDelegate<S> {
+  const _SDelegate();
 
-  List<Locale> get supportedLocales {
-    return const <Locale>[
-      Locale.fromSubtags(languageCode: 'en'),
-      Locale.fromSubtags(languageCode: 'de'),
-      Locale.fromSubtags(languageCode: 'es'),
-      Locale.fromSubtags(languageCode: 'fr'),
-      Locale.fromSubtags(languageCode: 'hi'),
-      Locale.fromSubtags(languageCode: 'it'),
-      Locale.fromSubtags(languageCode: 'ja'),
-      Locale.fromSubtags(languageCode: 'ko'),
-      Locale.fromSubtags(languageCode: 'nl'),
-      Locale.fromSubtags(languageCode: 'pt'),
-      Locale.fromSubtags(languageCode: 'ru'),
-      Locale.fromSubtags(languageCode: 'tr'),
-      Locale.fromSubtags(languageCode: 'zh'),
-    ];
+  @override
+  Future<S> load(Locale locale) {
+    return SynchronousFuture<S>(lookupS(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => _isSupported(locale);
-  @override
-  Future<S> load(Locale locale) => S.load(locale);
-  @override
-  bool shouldReload(AppLocalizationDelegate old) => false;
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pt',
+    'ru',
+    'tr',
+    'zh',
+  ].contains(locale.languageCode);
 
-  bool _isSupported(Locale locale) {
-    for (var supportedLocale in supportedLocales) {
-      if (supportedLocale.languageCode == locale.languageCode) {
-        return true;
-      }
-    }
-    return false;
+  @override
+  bool shouldReload(_SDelegate old) => false;
+}
+
+S lookupS(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return SDe();
+    case 'en':
+      return SEn();
+    case 'es':
+      return SEs();
+    case 'fr':
+      return SFr();
+    case 'hi':
+      return SHi();
+    case 'it':
+      return SIt();
+    case 'ja':
+      return SJa();
+    case 'ko':
+      return SKo();
+    case 'nl':
+      return SNl();
+    case 'pt':
+      return SPt();
+    case 'ru':
+      return SRu();
+    case 'tr':
+      return STr();
+    case 'zh':
+      return SZh();
   }
+
+  throw FlutterError(
+    'S.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

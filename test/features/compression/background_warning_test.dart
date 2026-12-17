@@ -24,7 +24,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           home: Scaffold(
             body: CompressionProgressView(
               state: state.copyWith(canCompressInBackground: granted),
@@ -34,7 +34,11 @@ void main() {
       );
       await tester.pump();
       expect(
-        find.text(S.current.backgroundCompressionWarning),
+        find.text(
+          S
+              .of(tester.element(find.byType(CompressionProgressView)))
+              .backgroundCompressionWarning,
+        ),
         granted ? findsNothing : findsOneWidget,
       );
       expect(tester.takeException(), isNull);
