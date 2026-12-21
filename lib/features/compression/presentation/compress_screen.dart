@@ -32,13 +32,13 @@ import 'widgets/photo_pick_source_sheet.dart';
 @RoutePage()
 class CompressScreen extends StatelessWidget {
   final List<PickedPhoto> initialPhotos;
-  final CompressionSettings initialSettings;
+  final CompressionSettings? initialSettings;
   final PhotoPickSource? initialPickSource;
 
   const CompressScreen({
     super.key,
     this.initialPhotos = const [],
-    this.initialSettings = const CompressionSettings(),
+    this.initialSettings,
     this.initialPickSource,
   });
 

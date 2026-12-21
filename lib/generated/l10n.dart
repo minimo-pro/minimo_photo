@@ -401,7 +401,7 @@ abstract class S {
   /// No description provided for @savePhotosToAlbumDescription.
   ///
   /// In en, this message translates to:
-  /// **'saves compressed photos to the {album} album instead of recently saved'**
+  /// **'automatically adds compressed photos to the {album} album'**
   String savePhotosToAlbumDescription(String album);
 
   /// No description provided for @saveOptionsTitle.
@@ -431,7 +431,7 @@ abstract class S {
   /// No description provided for @saveBesideOriginalDescription.
   ///
   /// In en, this message translates to:
-  /// **'keep the original and copy its gallery date and metadata'**
+  /// **'keeps the original and copies its date and gallery metadata when possible'**
   String get saveBesideOriginalDescription;
 
   /// No description provided for @replaceOriginal.
@@ -443,7 +443,7 @@ abstract class S {
   /// No description provided for @replaceOriginalDescription.
   ///
   /// In en, this message translates to:
-  /// **'save with original metadata, then ask to delete the original'**
+  /// **'copies the date and gallery metadata when possible. Photos asks before deleting the original'**
   String get replaceOriginalDescription;
 
   /// No description provided for @preventScreenSleep.

@@ -172,7 +172,7 @@ class SDe extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'Speichert komprimierte Fotos im $album-Album statt in den zuletzt gespeicherten Fotos';
+    return 'fügt komprimierte Fotos automatisch zum Album $album hinzu';
   }
 
   @override
@@ -190,14 +190,14 @@ class SDe extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'original behalten und datum sowie metadaten kopieren';
+      'behält das Original und übernimmt nach Möglichkeit Aufnahmedatum und Metadaten aus der Mediathek';
 
   @override
   String get replaceOriginal => 'original ersetzen';
 
   @override
   String get replaceOriginalDescription =>
-      'Speichern Sie mit den ursprünglichen Metadaten und bitten Sie dann um die Löschung des Originals';
+      'übernimmt nach Möglichkeit Aufnahmedatum und Metadaten aus der Mediathek. Fotos fragt vor dem Löschen des Originals nach';
 
   @override
   String get preventScreenSleep => 'bildschirm aktiv halten';

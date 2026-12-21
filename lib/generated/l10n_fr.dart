@@ -171,7 +171,7 @@ class SFr extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'enregistre les photos compressées dans l\'album $album au lieu de celles récemment enregistrées';
+    return 'ajoute automatiquement les photos compressées à l’album $album';
   }
 
   @override
@@ -189,14 +189,14 @@ class SFr extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'conserver l\'original et copier sa date et ses métadonnées';
+      'conserve l’original et copie si possible la date et les métadonnées de la photothèque';
 
   @override
   String get replaceOriginal => 'remplacer l\'original';
 
   @override
   String get replaceOriginalDescription =>
-      'enregistrer avec les métadonnées d\'origine, puis demander de supprimer l\'original';
+      'copie si possible la date et les métadonnées de la photothèque. Photos demandera confirmation avant de supprimer l’original';
 
   @override
   String get preventScreenSleep => 'garder l\'écran allumé';

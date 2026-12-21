@@ -169,7 +169,7 @@ class SHi extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'हाल ही में सहेजे गए फ़ोटो के बजाय संपीड़ित फ़ोटो को $album एल्बम में सहेजता है';
+    return 'कंप्रेस की गई फ़ोटो अपने आप $album एल्बम में जोड़ता है';
   }
 
   @override
@@ -186,14 +186,14 @@ class SHi extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'मूल रखें और उसकी तारीख व मेटाडेटा कॉपी करें';
+      'मूल फ़ोटो रखता है और जहाँ संभव हो, गैलरी से तारीख और मेटाडेटा कॉपी करता है';
 
   @override
   String get replaceOriginal => 'मूल बदलें';
 
   @override
   String get replaceOriginalDescription =>
-      'मूल मेटाडेटा के साथ सहेजें, फिर मूल को हटाने के लिए कहें';
+      'जहाँ संभव हो, गैलरी से तारीख और मेटाडेटा कॉपी करता है। मूल फ़ोटो हटाने से पहले फ़ोटो ऐप पुष्टि मांगेगा';
 
   @override
   String get preventScreenSleep => 'स्क्रीन चालू रखें';

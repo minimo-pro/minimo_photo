@@ -75,7 +75,7 @@
   "showOverheatWarning": "показывать предупреждение о перегреве",
   "showOverheatWarningDescription": "показывает небольшой баннер во время сжатия, когда устройство может замедлиться",
   "savePhotosToAlbum": "сохранять фото в альбом",
-  "savePhotosToAlbumDescription": "сохраняет сжатые фото в альбом {album} вместо недавних сохранений",
+  "savePhotosToAlbumDescription": "автоматически добавляет сжатые фото в альбом {album}",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "сохранить как новое",
   "saveAsNewDescription": "оставить оригинал и сохранить новое фото в галерею",
   "saveBesideOriginal": "сохранить рядом с оригиналом",
-  "saveBesideOriginalDescription": "оставить оригинал и перенести его дату и метаданные",
+  "saveBesideOriginalDescription": "оставляет оригинал и по возможности переносит дату съёмки и метаданные из медиатеки",
   "replaceOriginal": "заменить оригинал",
-  "replaceOriginalDescription": "сохранить с метаданными, затем запросить удаление оригинала",
+  "replaceOriginalDescription": "по возможности переносит дату съёмки и метаданные из медиатеки. «Фото» запросит подтверждение удаления оригинала",
   "preventScreenSleep": "не выключать экран",
   "preventScreenSleepDescription": "не даёт экрану уснуть, пока фото загружаются или сжимаются",
   "clearCache": "очистка кеша",

@@ -171,7 +171,7 @@ class SEs extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'guarda fotos comprimidas en el álbum $album en lugar de guardarlas recientemente';
+    return 'añade automáticamente las fotos comprimidas al álbum $album';
   }
 
   @override
@@ -189,14 +189,14 @@ class SEs extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'conservar el original y copiar su fecha y metadatos';
+      'conserva el original y copia la fecha y los metadatos de la galería cuando es posible';
 
   @override
   String get replaceOriginal => 'reemplazar el original';
 
   @override
   String get replaceOriginalDescription =>
-      'guardar con metadatos originales, luego solicitar eliminar el original';
+      'copia la fecha y los metadatos de la galería cuando es posible. Fotos pedirá confirmación antes de eliminar el original';
 
   @override
   String get preventScreenSleep => 'mantener la pantalla encendida';

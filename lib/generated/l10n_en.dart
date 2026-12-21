@@ -169,7 +169,7 @@ class SEn extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'saves compressed photos to the $album album instead of recently saved';
+    return 'automatically adds compressed photos to the $album album';
   }
 
   @override
@@ -187,14 +187,14 @@ class SEn extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'keep the original and copy its gallery date and metadata';
+      'keeps the original and copies its date and gallery metadata when possible';
 
   @override
   String get replaceOriginal => 'replace original';
 
   @override
   String get replaceOriginalDescription =>
-      'save with original metadata, then ask to delete the original';
+      'copies the date and gallery metadata when possible. Photos asks before deleting the original';
 
   @override
   String get preventScreenSleep => 'keep screen awake';

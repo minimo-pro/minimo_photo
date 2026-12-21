@@ -168,7 +168,7 @@ class SRu extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'сохраняет сжатые фото в альбом $album вместо недавних сохранений';
+    return 'автоматически добавляет сжатые фото в альбом $album';
   }
 
   @override
@@ -186,14 +186,14 @@ class SRu extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'оставить оригинал и перенести его дату и метаданные';
+      'оставляет оригинал и по возможности переносит дату съёмки и метаданные из медиатеки';
 
   @override
   String get replaceOriginal => 'заменить оригинал';
 
   @override
   String get replaceOriginalDescription =>
-      'сохранить с метаданными, затем запросить удаление оригинала';
+      'по возможности переносит дату съёмки и метаданные из медиатеки. «Фото» запросит подтверждение удаления оригинала';
 
   @override
   String get preventScreenSleep => 'не выключать экран';

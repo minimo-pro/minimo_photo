@@ -66,6 +66,65 @@ void main() {
     await settings.setRemoveLocation(false);
   });
 
+  test('saving beside the original honors album and location settings without deleting', () async {
+    SharedPreferences.setMockInitialValues({
+      'save_beside_original': true,
+      'save_photos_to_album': true,
+      'remove_location': true,
+      'keep_exif': false,
+    });
+    final settings = AppSettingsService.instance;
+    await settings.load();
+    addTearDown(() async {
+      SharedPreferences.setMockInitialValues({'save_photos_to_album': false});
+      await settings.load();
+    });
+    const channel = MethodChannel('minimo_photo/photos');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return {'saved': true};
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    const date = '2026-09-26T10:00:00Z';
+    final bloc = CompressBloc(
+      initialPhotos: const [
+        PickedPhoto(
+          path: '/tmp/source.jpg',
+          name: 'source.jpg',
+          size: 100,
+          sourceIdentifier: 'asset-1',
+          canPreserveMetadata: true,
+          canDeleteOriginal: true,
+          captureDate: date,
+          latitude: 55.75,
+          longitude: 37.62,
+        ),
+      ],
+      photoCompressorAdapter: _SuccessfulCompressor(),
+    );
+    addTearDown(bloc.close);
+    expect(bloc.state.settings.keepExif, isFalse);
+    bloc.add(const CompressStarted());
+    await bloc.stream.firstWhere((s) => s.status == CompressStatus.done);
+    bloc.add(
+      const CompressResultsSaved(
+        preserveMetadataSourceIdentifiers: {'asset-1'},
+      ),
+    );
+    final saved = await bloc.stream.firstWhere(
+      (s) => s.isSaved || s.saveError != null,
+    );
+    expect(saved.saveError, isNull);
+    expect(saved.deletedOriginalCount, 0);
+    expect(calls.single.method, 'saveReplacement');
+    expect(calls.single.arguments['captureDate'], date);
+    expect(calls.single.arguments['removeLocation'], isTrue);
+    expect(calls.single.arguments['album'], 'Minimo');
+  });
+
   test('replacement saves compressed photo before deleting original', () async {
     SharedPreferences.setMockInitialValues({});
     final files = _RecordingPhotoFileAdapter();

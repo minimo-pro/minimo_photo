@@ -34,6 +34,60 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.2.0': {
+    Language.en: [
+      'minimo remembers your quality preset and whether to keep EXIF data, even when you share photos to the app.',
+      'on iOS, minimo also remembers whether to save beside the original when gallery metadata is available. you still choose each time whether to replace the original.',
+    ],
+    Language.de: [
+      'minimo merkt sich die Qualitätsstufe und ob du EXIF-Daten behalten möchtest, auch wenn du Fotos mit der App teilst.',
+      'unter iOS merkt sich minimo auch, ob du Fotos neben dem Original speichern möchtest, sofern Metadaten verfügbar sind. ob du das Original ersetzt, entscheidest du jedes Mal neu.',
+    ],
+    Language.es: [
+      'minimo recuerda la calidad elegida y si quieres conservar los datos EXIF, incluso cuando compartes fotos con la app.',
+      'en iOS, si hay metadatos disponibles, minimo también recuerda si quieres guardar la copia junto al original. tú decides cada vez si quieres reemplazarlo.',
+    ],
+    Language.fr: [
+      'minimo mémorise la qualité choisie et ton choix de conserver ou non les données EXIF, même quand tu partages des photos avec l’app.',
+      'sur iOS, si les métadonnées sont disponibles, minimo retient aussi si tu souhaites enregistrer la copie à côté de l’original. tu décides à chaque fois de remplacer ou non l’original.',
+    ],
+    Language.hi: [
+      'minimo आपकी चुनी हुई क्वालिटी और EXIF डेटा रखने की सेटिंग याद रखता है। ऐप में फ़ोटो शेयर करते समय भी ये सेटिंग लागू होती हैं।',
+      'iOS पर मेटाडेटा उपलब्ध होने पर minimo मूल फ़ोटो के साथ कॉपी सेव करने का विकल्प भी याद रखता है। मूल फ़ोटो को बदलना है या नहीं, यह आप हर बार तय करते हैं।',
+    ],
+    Language.it: [
+      'minimo ricorda la qualità scelta e se vuoi conservare i dati EXIF, anche quando condividi foto con l’app.',
+      'su iOS, quando i metadati sono disponibili, minimo ricorda anche se vuoi salvare la copia accanto all’originale. decidi ogni volta se sostituire l’originale.',
+    ],
+    Language.ja: [
+      'minimo は選択した画質と EXIF データの保持設定を記憶します。共有メニューから写真を読み込んだときも同じ設定が適用されます。',
+      'iOS では、メタデータが利用できる場合に、元の写真の隣に保存するかどうかも記憶します。元の写真を置き換える場合は毎回選択してください。',
+    ],
+    Language.ko: [
+      'minimo가 선택한 화질과 EXIF 데이터 유지 설정을 기억해요. 공유 메뉴에서 사진을 가져올 때도 같은 설정이 적용돼요.',
+      'iOS에서는 메타데이터를 사용할 수 있을 때 원본 옆에 저장할지도 기억해요. 원본 교체는 매번 직접 선택해야 해요.',
+    ],
+    Language.nl: [
+      'minimo onthoudt de gekozen kwaliteit en of je EXIF-gegevens wilt behouden, ook als je foto’s met de app deelt.',
+      'op iOS onthoudt minimo ook of je de kopie naast het origineel wilt bewaren als er metadata beschikbaar zijn. je kiest elke keer zelf of je het origineel wilt vervangen.',
+    ],
+    Language.pt: [
+      'o minimo lembra a qualidade escolhida e se você quer manter os dados EXIF, mesmo quando compartilha fotos com o app.',
+      'no iOS, quando há metadados disponíveis, o minimo também lembra se você quer salvar a cópia ao lado do original. você decide a cada vez se quer substituir o original.',
+    ],
+    Language.ru: [
+      'minimo запоминает выбранное качество сжатия и настройку сохранения EXIF. они действуют и при импорте фото через меню «Поделиться».',
+      'на iOS minimo также запоминает, сохранять ли копию рядом с оригиналом, если доступны метаданные. замену оригинала нужно выбирать каждый раз.',
+    ],
+    Language.tr: [
+      'minimo seçtiğin kaliteyi ve EXIF verilerini saklama tercihini hatırlar. uygulamayla fotoğraf paylaştığında da bu ayarlar geçerli olur.',
+      'iOS’ta meta veriler varsa minimo kopyayı orijinalin yanına kaydetme tercihini de hatırlar. orijinali değiştirip değiştirmeyeceğine her seferinde sen karar verirsin.',
+    ],
+    Language.zh: [
+      'minimo 会记住你选择的画质和保留 EXIF 数据的设置。通过“分享”菜单导入照片时也会使用这些设置。',
+      '在 iOS 上，如果有可用的元数据，minimo 还会记住是否将副本保存到原照片旁边。每次替换原照片都需要你手动选择。',
+    ],
+  },
   '1.1.6': {
     Language.en: ['we updated the app’s internal components.'],
     Language.de: ['wir haben die internen komponenten der app aktualisiert.'],

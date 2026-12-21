@@ -75,7 +75,7 @@
   "showOverheatWarning": "mostrar aviso de superaquecimento",
   "showOverheatWarningDescription": "mostra um pequeno aviso durante a compressão quando o dispositivo pode ficar mais lento",
   "savePhotosToAlbum": "salvar fotos no álbum",
-  "savePhotosToAlbumDescription": "salva fotos compactadas no álbum {album} em vez de salvas recentemente",
+  "savePhotosToAlbumDescription": "adiciona automaticamente as fotos comprimidas ao álbum {album}",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "salvar como novo",
   "saveAsNewDescription": "mantenha o original e salve uma nova foto da galeria",
   "saveBesideOriginal": "salvar ao lado do original",
-  "saveBesideOriginalDescription": "manter o original e copiar a data e os metadados dele",
+  "saveBesideOriginalDescription": "mantém o original e copia a data e os metadados da galeria quando possível",
   "replaceOriginal": "substituir o original",
-  "replaceOriginalDescription": "salve com os metadados originais e peça para excluir o original",
+  "replaceOriginalDescription": "copia a data e os metadados da galeria quando possível. O Fotos pedirá confirmação antes de apagar o original",
   "preventScreenSleep": "manter a tela ligada",
   "preventScreenSleepDescription": "evita que a tela hiberne enquanto as fotos estão sendo carregadas ou compactadas",
   "clearCache": "limpar cache",

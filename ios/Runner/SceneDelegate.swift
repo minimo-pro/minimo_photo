@@ -155,7 +155,11 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
             photos.append(["path": output.path, "name": name, "size": (try? output.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0])
           }
           SharedPhotoInbox.remove(directory)
-          DispatchQueue.main.async { result(["preset": request.preset, "files": photos]) }
+          DispatchQueue.main.async {
+            var payload: [String: Any] = ["files": photos]
+            if request.source == "shortcut" { payload["preset"] = request.preset }
+            result(payload)
+          }
         } catch {
           for photo in photos {
             if let path = photo["path"] as? String { try? FileManager.default.removeItem(atPath: path) }
