@@ -1,10 +1,12 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../constants/app_icons.dart';
 import '../../../../generated/l10n.dart';
+import '../../../../services/app_settings_service.dart';
 import '../../../../services/utils.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../widgets/animated_asset_checkbox.dart';
@@ -237,7 +239,10 @@ class CompressionResultView extends StatelessWidget {
         state.successResults.every(
           (item) => item.source.sourceIdentifier != null,
         );
-    var selectedMode = _GallerySaveMode.copy;
+    final settings = AppSettingsService.instance;
+    var selectedMode = metadataAvailable && settings.saveBesideOriginal
+        ? _GallerySaveMode.besideOriginal
+        : _GallerySaveMode.copy;
     final mode = await showAppSheet<_GallerySaveMode>(
       context: context,
       heightFraction: 0.62,
@@ -258,7 +263,17 @@ class CompressionResultView extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: enabled
-                    ? () => setSheetState(() => selectedMode = mode)
+                    ? () {
+                        setSheetState(() => selectedMode = mode);
+                        if (metadataAvailable &&
+                            mode != _GallerySaveMode.replaceOriginal) {
+                          unawaited(
+                            settings.setSaveBesideOriginal(
+                              mode == _GallerySaveMode.besideOriginal,
+                            ),
+                          );
+                        }
+                      }
                     : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),

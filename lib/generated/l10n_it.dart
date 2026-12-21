@@ -171,7 +171,7 @@ class SIt extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'salva le foto compresse nell\'album $album anziché salvate di recente';
+    return 'aggiunge automaticamente le foto compresse all’album $album';
   }
 
   @override
@@ -189,14 +189,14 @@ class SIt extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'mantieni l\'originale e copia data e metadati';
+      'mantiene l’originale e copia la data e i metadati della libreria quando possibile';
 
   @override
   String get replaceOriginal => 'sostituisci l\'originale';
 
   @override
   String get replaceOriginalDescription =>
-      'salva con i metadati originali, quindi chiedi di eliminare l\'originale';
+      'copia la data e i metadati della libreria quando possibile. Foto chiederà conferma prima di eliminare l’originale';
 
   @override
   String get preventScreenSleep => 'mantieni lo schermo acceso';

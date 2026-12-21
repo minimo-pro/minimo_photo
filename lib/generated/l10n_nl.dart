@@ -171,7 +171,7 @@ class SNl extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'slaat gecomprimeerde foto\'s op in het $album-album in plaats van recentelijk opgeslagen';
+    return 'voegt gecomprimeerde foto’s automatisch toe aan het album $album';
   }
 
   @override
@@ -189,14 +189,14 @@ class SNl extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'behoud het origineel en kopieer de datum en metadata';
+      'behoudt het origineel en kopieert waar mogelijk de datum en metadata uit de fotobibliotheek';
 
   @override
   String get replaceOriginal => 'origineel vervangen';
 
   @override
   String get replaceOriginalDescription =>
-      'sla op met de originele metagegevens en vraag vervolgens om het origineel te verwijderen';
+      'kopieert waar mogelijk de datum en metadata uit de fotobibliotheek. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd';
 
   @override
   String get preventScreenSleep => 'scherm ingeschakeld houden';

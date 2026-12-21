@@ -75,7 +75,7 @@
   "showOverheatWarning": "show overheat warning",
   "showOverheatWarningDescription": "shows a small banner during compression when the device may slow down",
   "savePhotosToAlbum": "save photos to album",
-  "savePhotosToAlbumDescription": "saves compressed photos to the {album} album instead of recently saved",
+  "savePhotosToAlbumDescription": "automatically adds compressed photos to the {album} album",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "save as new",
   "saveAsNewDescription": "keep the original and save a new gallery photo",
   "saveBesideOriginal": "save beside original",
-  "saveBesideOriginalDescription": "keep the original and copy its gallery date and metadata",
+  "saveBesideOriginalDescription": "keeps the original and copies its date and gallery metadata when possible",
   "replaceOriginal": "replace original",
-  "replaceOriginalDescription": "save with original metadata, then ask to delete the original",
+  "replaceOriginalDescription": "copies the date and gallery metadata when possible. Photos asks before deleting the original",
   "preventScreenSleep": "keep screen awake",
   "preventScreenSleepDescription": "prevents the screen from sleeping while photos are loading or compressing",
   "clearCache": "clear cache",

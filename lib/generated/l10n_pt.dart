@@ -171,7 +171,7 @@ class SPt extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'salva fotos compactadas no álbum $album em vez de salvas recentemente';
+    return 'adiciona automaticamente as fotos comprimidas ao álbum $album';
   }
 
   @override
@@ -189,14 +189,14 @@ class SPt extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'manter o original e copiar a data e os metadados dele';
+      'mantém o original e copia a data e os metadados da galeria quando possível';
 
   @override
   String get replaceOriginal => 'substituir o original';
 
   @override
   String get replaceOriginalDescription =>
-      'salve com os metadados originais e peça para excluir o original';
+      'copia a data e os metadados da galeria quando possível. O Fotos pedirá confirmação antes de apagar o original';
 
   @override
   String get preventScreenSleep => 'manter a tela ligada';

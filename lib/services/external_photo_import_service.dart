@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../features/compression/data/photo_file_adapter.dart';
 import '../features/compression/domain/picked_photo.dart';
 import '../features/compression/domain/compression_settings.dart';
+import 'app_settings_service.dart';
 
 class ExternalPhotoImport {
   final List<PickedPhoto> photos;
@@ -29,14 +30,13 @@ class ExternalPhotoImportService {
       );
       final files = payload?['files'] as List<dynamic>? ?? const [];
       if (files.isEmpty) return null;
-      final preset = switch (payload?['preset']) {
-        'high' => SimpleCompressionQuality.high,
-        'low' => SimpleCompressionQuality.low,
-        _ => SimpleCompressionQuality.medium,
-      };
+      final preset = SimpleCompressionQuality.values
+          .asNameMap()[payload?['preset']];
       return ExternalPhotoImport(
         photos: PhotoFileAdapter.mapPlatformFiles(files),
-        settings: CompressionSettings.forSimpleQuality(preset),
+        settings: AppSettingsService.instance.compressionSettings(
+          preset: preset,
+        ),
       );
     } on MissingPluginException {
       return null;

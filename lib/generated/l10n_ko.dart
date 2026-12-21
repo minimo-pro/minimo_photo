@@ -167,7 +167,7 @@ class SKo extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return '최근에 저장한 사진 대신 압축된 사진을 $album 앨범에 저장합니다.';
+    return '압축한 사진을 $album 앨범에 자동으로 추가합니다';
   }
 
   @override
@@ -183,13 +183,15 @@ class SKo extends S {
   String get saveBesideOriginal => '원본 옆에 저장';
 
   @override
-  String get saveBesideOriginalDescription => '원본을 유지하고 날짜와 메타데이터를 복사합니다';
+  String get saveBesideOriginalDescription =>
+      '원본을 유지하고 가능한 경우 촬영 날짜와 보관함의 메타데이터를 복사합니다';
 
   @override
   String get replaceOriginal => '원본 교체';
 
   @override
-  String get replaceOriginalDescription => '원본 메타데이터와 함께 저장한 다음 원본 삭제를 요청하세요.';
+  String get replaceOriginalDescription =>
+      '가능한 경우 촬영 날짜와 보관함의 메타데이터를 복사합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다';
 
   @override
   String get preventScreenSleep => '화면 켜기';

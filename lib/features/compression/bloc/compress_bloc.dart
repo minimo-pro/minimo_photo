@@ -42,7 +42,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
   CompressBloc({
     BatchCache? batchCache,
     List<PickedPhoto> initialPhotos = const [],
-    CompressionSettings initialSettings = const CompressionSettings(),
+    CompressionSettings? initialSettings,
     PhotoFileAdapter? photoFileAdapter,
     PhotoCompressorAdapter? photoCompressorAdapter,
     AppSettingsService? appSettings,
@@ -56,7 +56,15 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
        _screenAwakeService = screenAwakeService ?? ScreenAwakeService.instance,
        _backgroundCompression =
            backgroundCompression ?? BackgroundCompressionService(),
-       super(CompressState.initial(initialPhotos, settings: initialSettings)) {
+       super(
+         CompressState.initial(
+           initialPhotos,
+           settings:
+               initialSettings ??
+               (appSettings ?? AppSettingsService.instance)
+                   .compressionSettings(),
+         ),
+       ) {
     _handle<CompressThumbnailsRequested>(_onThumbnailsRequested);
     _handle<CompressEstimateRequested>(_onEstimateRequested);
     _handle<CompressPhotosAdded>(_onPhotosAdded);
@@ -231,12 +239,12 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
   ) {
     emit(
       state.copyWith(
-        settings: CompressionSettings.forSimpleQuality(
-          event.quality,
-        ).copyWith(keepExif: state.settings.keepExif),
+        settings: CompressionSettings.forSimpleQuality(event.quality)
+            .copyWith(keepExif: state.settings.keepExif),
         isEstimating: true,
       ),
     );
+    unawaited(_appSettings.setCompressionQuality(event.quality));
     _requestEstimate();
   }
 
@@ -244,6 +252,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     CompressSettingsChanged event,
     Emitter<CompressState> emit,
   ) {
+    if (event.settings.keepExif != state.settings.keepExif) {
+      unawaited(_appSettings.setKeepExif(event.settings.keepExif));
+    }
     emit(state.copyWith(settings: event.settings, isEstimating: true));
     _requestEstimate();
   }

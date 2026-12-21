@@ -75,7 +75,7 @@
   "showOverheatWarning": "waarschuwing voor oververhitting tonen",
   "showOverheatWarningDescription": "toont tijdens compressie een kleine melding wanneer het apparaat mogelijk trager wordt",
   "savePhotosToAlbum": "foto's opslaan in album",
-  "savePhotosToAlbumDescription": "slaat gecomprimeerde foto's op in het {album}-album in plaats van recentelijk opgeslagen",
+  "savePhotosToAlbumDescription": "voegt gecomprimeerde foto’s automatisch toe aan het album {album}",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "opslaan als nieuw",
   "saveAsNewDescription": "bewaar het origineel en sla een nieuwe galerijfoto op",
   "saveBesideOriginal": "naast origineel opslaan",
-  "saveBesideOriginalDescription": "behoud het origineel en kopieer de datum en metadata",
+  "saveBesideOriginalDescription": "behoudt het origineel en kopieert waar mogelijk de datum en metadata uit de fotobibliotheek",
   "replaceOriginal": "origineel vervangen",
-  "replaceOriginalDescription": "sla op met de originele metagegevens en vraag vervolgens om het origineel te verwijderen",
+  "replaceOriginalDescription": "kopieert waar mogelijk de datum en metadata uit de fotobibliotheek. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd",
   "preventScreenSleep": "scherm ingeschakeld houden",
   "preventScreenSleepDescription": "voorkomt dat het scherm slaapt terwijl foto's worden geladen of gecomprimeerd",
   "clearCache": "cache wissen",

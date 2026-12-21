@@ -75,7 +75,7 @@
   "showOverheatWarning": "ओवरहीट चेतावनी दिखाएँ",
   "showOverheatWarningDescription": "डिवाइस धीमा हो सकने पर कंप्रेशन के दौरान छोटा बैनर दिखाता है",
   "savePhotosToAlbum": "फ़ोटो को एल्बम में सहेजें",
-  "savePhotosToAlbumDescription": "हाल ही में सहेजे गए फ़ोटो के बजाय संपीड़ित फ़ोटो को {album} एल्बम में सहेजता है",
+  "savePhotosToAlbumDescription": "कंप्रेस की गई फ़ोटो अपने आप {album} एल्बम में जोड़ता है",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "नया सेव करें",
   "saveAsNewDescription": "मूल रखें और एक नई गैलरी फ़ोटो सहेजें",
   "saveBesideOriginal": "मूल के पास सेव करें",
-  "saveBesideOriginalDescription": "मूल रखें और उसकी तारीख व मेटाडेटा कॉपी करें",
+  "saveBesideOriginalDescription": "मूल फ़ोटो रखता है और जहाँ संभव हो, गैलरी से तारीख और मेटाडेटा कॉपी करता है",
   "replaceOriginal": "मूल बदलें",
-  "replaceOriginalDescription": "मूल मेटाडेटा के साथ सहेजें, फिर मूल को हटाने के लिए कहें",
+  "replaceOriginalDescription": "जहाँ संभव हो, गैलरी से तारीख और मेटाडेटा कॉपी करता है। मूल फ़ोटो हटाने से पहले फ़ोटो ऐप पुष्टि मांगेगा",
   "preventScreenSleep": "स्क्रीन चालू रखें",
   "preventScreenSleepDescription": "फ़ोटो लोड होने या संपीड़ित होने के दौरान स्क्रीन को निष्क्रिय होने से रोकता है",
   "clearCache": "कैश साफ़ करें",

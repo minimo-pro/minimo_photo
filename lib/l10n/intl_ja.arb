@@ -75,7 +75,7 @@
   "showOverheatWarning": "過熱警告を表示",
   "showOverheatWarningDescription": "デバイスが遅くなる可能性があるときに小さなバナーを表示します",
   "savePhotosToAlbum": "写真をアルバムに保存する",
-  "savePhotosToAlbumDescription": "圧縮された写真を最近保存したものではなく、{album} アルバムに保存します",
+  "savePhotosToAlbumDescription": "圧縮した写真を自動的に{album}アルバムに追加します",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "新規保存",
   "saveAsNewDescription": "オリジナルを保持し、新しいギャラリー写真を保存します",
   "saveBesideOriginal": "元の写真の隣に保存",
-  "saveBesideOriginalDescription": "元の写真を残し、撮影日とメタデータをコピーします",
+  "saveBesideOriginalDescription": "元の写真を残し、可能な範囲で撮影日とライブラリのメタデータを引き継ぎます",
   "replaceOriginal": "元の写真を置き換え",
-  "replaceOriginalDescription": "元のメタデータを引き継いで保存し、元の写真を削除するか確認します",
+  "replaceOriginalDescription": "可能な範囲で撮影日とライブラリのメタデータを引き継ぎます。元の写真を削除する前に「写真」で確認を求められます",
   "preventScreenSleep": "画面をオンのままにする",
   "preventScreenSleepDescription": "写真の読み込み中または圧縮中に画面がスリープ状態になるのを防ぎます",
   "clearCache": "キャッシュを消去",

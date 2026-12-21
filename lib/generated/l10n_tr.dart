@@ -171,7 +171,7 @@ class STr extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return 'sıkıştırılmış fotoğrafları yakın zamanda kaydedilenler yerine $album albümüne kaydeder';
+    return 'sıkıştırılmış fotoğrafları otomatik olarak $album albümüne ekler';
   }
 
   @override
@@ -189,14 +189,14 @@ class STr extends S {
 
   @override
   String get saveBesideOriginalDescription =>
-      'orijinali koru, tarihini ve meta verilerini kopyala';
+      'orijinali korur ve mümkün olduğunda galerideki tarihi ve meta verileri kopyalar';
 
   @override
   String get replaceOriginal => 'orijinali değiştir';
 
   @override
   String get replaceOriginalDescription =>
-      'orijinal meta verilerle kaydedin, ardından orijinalin silinmesini isteyin';
+      'mümkün olduğunda galerideki tarihi ve meta verileri kopyalar. Fotoğraflar, orijinali silmeden önce onay ister';
 
   @override
   String get preventScreenSleep => 'ekranı açık tut';

@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.2.0]
+
+### Added
+
+* Remember the quality preset and EXIF setting across sessions and shared imports. On iOS, remember whether to save beside the original when gallery metadata is available. Replacing an original always requires an explicit choice.
+
 ### Fixed
 
 * Show the correct photo count and time remaining in Russian for numbers such as 21 and 101.
@@ -7,6 +13,7 @@
 
 ### Changed
 
+* Clarify that copying the capture date and gallery metadata depends on availability. Update the Minimo album description.
 * Migrate all 13 languages from `intl_utils` to Flutter’s built-in `gen-l10n` generator.
 
 ## [1.1.6]

@@ -165,7 +165,7 @@ class SJa extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return '圧縮された写真を最近保存したものではなく、$album アルバムに保存します';
+    return '圧縮した写真を自動的に$albumアルバムに追加します';
   }
 
   @override
@@ -181,13 +181,15 @@ class SJa extends S {
   String get saveBesideOriginal => '元の写真の隣に保存';
 
   @override
-  String get saveBesideOriginalDescription => '元の写真を残し、撮影日とメタデータをコピーします';
+  String get saveBesideOriginalDescription =>
+      '元の写真を残し、可能な範囲で撮影日とライブラリのメタデータを引き継ぎます';
 
   @override
   String get replaceOriginal => '元の写真を置き換え';
 
   @override
-  String get replaceOriginalDescription => '元のメタデータを引き継いで保存し、元の写真を削除するか確認します';
+  String get replaceOriginalDescription =>
+      '可能な範囲で撮影日とライブラリのメタデータを引き継ぎます。元の写真を削除する前に「写真」で確認を求められます';
 
   @override
   String get preventScreenSleep => '画面をオンのままにする';

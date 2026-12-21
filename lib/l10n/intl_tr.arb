@@ -75,7 +75,7 @@
   "showOverheatWarning": "aşırı ısınma uyarısını göster",
   "showOverheatWarningDescription": "cihaz yavaşlayabileceğinde sıkıştırma sırasında küçük bir bildirim gösterir",
   "savePhotosToAlbum": "fotoğrafları albüme kaydet",
-  "savePhotosToAlbumDescription": "sıkıştırılmış fotoğrafları yakın zamanda kaydedilenler yerine {album} albümüne kaydeder",
+  "savePhotosToAlbumDescription": "sıkıştırılmış fotoğrafları otomatik olarak {album} albümüne ekler",
   "@savePhotosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -87,9 +87,9 @@
   "saveAsNew": "yeni olarak kaydet",
   "saveAsNewDescription": "orijinali saklayın ve yeni bir galeri fotoğrafı kaydedin",
   "saveBesideOriginal": "orijinalin yanına kaydet",
-  "saveBesideOriginalDescription": "orijinali koru, tarihini ve meta verilerini kopyala",
+  "saveBesideOriginalDescription": "orijinali korur ve mümkün olduğunda galerideki tarihi ve meta verileri kopyalar",
   "replaceOriginal": "orijinali değiştir",
-  "replaceOriginalDescription": "orijinal meta verilerle kaydedin, ardından orijinalin silinmesini isteyin",
+  "replaceOriginalDescription": "mümkün olduğunda galerideki tarihi ve meta verileri kopyalar. Fotoğraflar, orijinali silmeden önce onay ister",
   "preventScreenSleep": "ekranı açık tut",
   "preventScreenSleepDescription": "fotoğraflar yüklenirken veya sıkıştırılırken ekranın uyku moduna geçmesini önler",
   "clearCache": "önbelleği temizle",

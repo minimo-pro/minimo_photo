@@ -163,7 +163,7 @@ class SZh extends S {
 
   @override
   String savePhotosToAlbumDescription(String album) {
-    return '将压缩照片保存到 $album 相册而不是最近保存的';
+    return '自动将压缩后的照片添加到 $album 相册';
   }
 
   @override
@@ -179,13 +179,13 @@ class SZh extends S {
   String get saveBesideOriginal => '保存在原照片旁';
 
   @override
-  String get saveBesideOriginalDescription => '保留原照片，并复制其拍摄日期和元数据';
+  String get saveBesideOriginalDescription => '保留原照片，并尽可能复制拍摄日期和图库中的元数据';
 
   @override
   String get replaceOriginal => '替换原照片';
 
   @override
-  String get replaceOriginalDescription => '保留原始元数据并保存，然后询问是否删除原照片';
+  String get replaceOriginalDescription => '尽可能复制拍摄日期和图库中的元数据。删除原照片前，“照片”会要求确认';
 
   @override
   String get preventScreenSleep => '保持屏幕亮起';
