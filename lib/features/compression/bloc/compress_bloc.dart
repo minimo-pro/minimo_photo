@@ -70,6 +70,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     _handle<CompressPhotosAdded>(_onPhotosAdded);
     _handle<CompressSimpleQualityChanged>(_onSimpleQualityChanged);
     _handle<CompressSettingsChanged>(_onSettingsChanged);
+    _handle<CompressEditTargetRequested>((_, emit) {
+      if (state.canEditFailedTarget) _returnToSettings(emit);
+    });
     _handle<CompressStarted>(_onStarted);
     _handle<CompressProgressChanged>(_onProgressChanged);
     _handle<CompressCancelled>(_onCancelled);
@@ -475,7 +478,10 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
       keep: state.photos.map((photo) => photo.path).toSet()
         ..addAll(state.thumbnailPaths.whereType<String>()),
     );
-    if (_closing) return;
+    if (!_closing) _returnToSettings(emit);
+  }
+
+  void _returnToSettings(Emitter<CompressState> emit) {
     emit(
       state.copyWith(
         status: CompressStatus.ready,

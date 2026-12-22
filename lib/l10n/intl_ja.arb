@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "統計を共有できませんでした。もう一度お試しください",
+  "editTargetSize": "上限を変更",
   "targetSize": "目標サイズ",
   "perPhoto": "写真ごとの上限",
   "skipWithinLimit": "{total}枚のうち、すでに上限以下の{count}枚はスキップします。",

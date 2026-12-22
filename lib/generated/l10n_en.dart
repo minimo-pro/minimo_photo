@@ -584,6 +584,9 @@ class SEn extends S {
   String get failedToShareStatistics => 'couldn\'t share statistics. try again';
 
   @override
+  String get editTargetSize => 'change limit';
+
+  @override
   String get targetSize => 'target size';
 
   @override

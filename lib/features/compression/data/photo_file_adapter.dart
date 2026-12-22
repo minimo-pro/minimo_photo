@@ -127,10 +127,10 @@ class PhotoFileAdapter {
 
   Future<void> saveToGallery(String filePath, {String? album}) async {
     if (!Platform.isIOS) return Gal.putImage(filePath, album: album);
-    final result = await _channel.invokeMapMethod<String, dynamic>(
-      'saveCopy',
-      {'path': filePath, 'album': album},
-    );
+    final result = await _channel.invokeMapMethod<String, dynamic>('saveCopy', {
+      'path': filePath,
+      'album': album,
+    });
     if (result == null || result['saved'] != true) {
       throw StateError('compressed photo was not saved');
     }
@@ -144,16 +144,18 @@ class PhotoFileAdapter {
     double? latitude,
     double? longitude,
   }) async {
-    final result = await _channel
-        .invokeMapMethod<String, dynamic>('saveReplacement', {
-          'path': filePath,
-          'sourceIdentifier': sourceIdentifier,
-          'album': album,
-          'captureDate': captureDate,
-          'latitude': latitude,
-          'longitude': longitude,
-          'removeLocation': AppSettingsService.instance.removeLocation,
-        });
+    final result = await _channel.invokeMapMethod<String, dynamic>(
+      'saveReplacement',
+      {
+        'path': filePath,
+        'sourceIdentifier': sourceIdentifier,
+        'album': album,
+        'captureDate': captureDate,
+        'latitude': latitude,
+        'longitude': longitude,
+        'removeLocation': AppSettingsService.instance.removeLocation,
+      },
+    );
     if (result == null || result['saved'] != true) {
       throw StateError('replacement photo was not saved');
     }

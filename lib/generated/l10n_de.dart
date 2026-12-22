@@ -582,6 +582,9 @@ class SDe extends S {
       'statistik konnte nicht geteilt werden. versuche es erneut';
 
   @override
+  String get editTargetSize => 'Limit ändern';
+
+  @override
   String get targetSize => 'zielgröße';
 
   @override

@@ -580,6 +580,9 @@ class SFr extends S {
       'impossible de partager les statistiques. réessaie';
 
   @override
+  String get editTargetSize => 'modifier la limite';
+
+  @override
   String get targetSize => 'taille cible';
 
   @override

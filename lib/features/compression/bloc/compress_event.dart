@@ -31,6 +31,10 @@ class CompressSettingsChanged extends CompressEvent {
   const CompressSettingsChanged(this.settings);
 }
 
+class CompressEditTargetRequested extends CompressEvent {
+  const CompressEditTargetRequested();
+}
+
 class CompressStarted extends CompressEvent {
   const CompressStarted();
 }

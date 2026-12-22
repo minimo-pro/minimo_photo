@@ -16,7 +16,6 @@ import '../../../../widgets/app_snack_bar.dart';
 import '../../bloc/compress_bloc.dart';
 import '../../bloc/compress_event.dart';
 import '../../bloc/compress_state.dart';
-import '../../domain/compression_result.dart';
 import 'compression_comparison_sheet.dart';
 import 'photo_status_list.dart';
 import 'selected_photos_preview.dart';
@@ -36,6 +35,7 @@ class CompressionResultView extends StatelessWidget {
     final strings = S.of(context);
     final successes = state.successResults;
     final allFailed = successes.isEmpty;
+    final editTarget = state.canEditFailedTarget;
     final alreadyOptimized = allFailed && state.compressionError == null;
     final originalSize = successes.fold<int>(
       0,
@@ -97,7 +97,7 @@ class CompressionResultView extends StatelessWidget {
                     allFailed
                         ? alreadyOptimized
                               ? strings.alreadyOptimizedDescription
-                              : state.compressionError is TargetSizeUnreachable
+                              : editTarget
                               ? strings.targetUnreachable
                               : strings.compressionFailedDescription
                         : strings.youSavedSize(
@@ -143,7 +143,9 @@ class CompressionResultView extends StatelessWidget {
                       Expanded(
                         child: AppActionButton(
                           width: double.infinity,
-                          label: allFailed
+                          label: editTarget
+                              ? strings.editTargetSize
+                              : allFailed
                               ? strings.tryAgain
                               : state.isSaved
                               ? strings.saved
@@ -154,6 +156,10 @@ class CompressionResultView extends StatelessWidget {
                           variant: AppActionButtonVariant.filled,
                           onPressed: state.isSaving
                               ? null
+                              : editTarget
+                              ? () => context.read<CompressBloc>().add(
+                                  const CompressEditTargetRequested(),
+                                )
                               : allFailed
                               ? onTryAgain
                               : () => _showSaveOptions(context),

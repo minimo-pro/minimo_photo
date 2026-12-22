@@ -578,6 +578,9 @@ class SEs extends S {
       'no se pudieron compartir las estadísticas. inténtalo de nuevo';
 
   @override
+  String get editTargetSize => 'cambiar límite';
+
+  @override
   String get targetSize => 'tamaño final';
 
   @override

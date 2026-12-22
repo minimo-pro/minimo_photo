@@ -60,9 +60,9 @@ class CompressionProgressView extends StatelessWidget {
                       key: ValueKey(state.compressionRunId),
                       value: progress,
                       minHeight: compact ? 6 : 7,
-                      backgroundColor: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerHighest,
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest,
                       color: CompressionUiColors.red,
                     ),
                   ),

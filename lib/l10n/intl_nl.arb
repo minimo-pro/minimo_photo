@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "statistieken konden niet worden gedeeld. probeer het opnieuw",
+  "editTargetSize": "limiet wijzigen",
   "targetSize": "doelgrootte",
   "perPhoto": "limiet per foto",
   "skipWithinLimit": "we slaan {count} van de {total} foto’s over die al binnen de limiet vallen.",

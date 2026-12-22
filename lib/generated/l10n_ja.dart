@@ -551,6 +551,9 @@ class SJa extends S {
   String get failedToShareStatistics => '統計を共有できませんでした。もう一度お試しください';
 
   @override
+  String get editTargetSize => '上限を変更';
+
+  @override
   String get targetSize => '目標サイズ';
 
   @override

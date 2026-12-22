@@ -583,6 +583,9 @@ class SPt extends S {
       'não foi possível compartilhar as estatísticas. tente novamente';
 
   @override
+  String get editTargetSize => 'alterar limite';
+
+  @override
   String get targetSize => 'tamanho alvo';
 
   @override

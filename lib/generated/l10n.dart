@@ -1082,6 +1082,12 @@ abstract class S {
   /// **'couldn\'t share statistics. try again'**
   String get failedToShareStatistics;
 
+  /// No description provided for @editTargetSize.
+  ///
+  /// In en, this message translates to:
+  /// **'change limit'**
+  String get editTargetSize;
+
   /// No description provided for @targetSize.
   ///
   /// In en, this message translates to:

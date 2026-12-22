@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "impossible de partager les statistiques. réessaie",
+  "editTargetSize": "modifier la limite",
   "targetSize": "taille cible",
   "perPhoto": "limite par photo",
   "skipWithinLimit": "photos ignorées car déjà dans la limite : {count} sur {total}.",

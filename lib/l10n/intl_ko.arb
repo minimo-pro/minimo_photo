@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "통계를 공유하지 못했어요. 다시 시도해 주세요",
+  "editTargetSize": "용량 제한 변경",
   "targetSize": "목표 크기",
   "perPhoto": "사진별 용량 제한",
   "skipWithinLimit": "사진 {total}개 중 이미 제한 용량 이내인 {count}개는 건너뜁니다.",

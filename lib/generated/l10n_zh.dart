@@ -541,6 +541,9 @@ class SZh extends S {
   String get failedToShareStatistics => '无法分享统计数据，请重试';
 
   @override
+  String get editTargetSize => '修改上限';
+
+  @override
   String get targetSize => '目标大小';
 
   @override

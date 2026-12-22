@@ -575,6 +575,9 @@ class STr extends S {
       'istatistikler paylaşılamadı. tekrar dene';
 
   @override
+  String get editTargetSize => 'sınırı değiştir';
+
+  @override
   String get targetSize => 'hedef boyut';
 
   @override

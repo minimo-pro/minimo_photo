@@ -554,6 +554,9 @@ class SKo extends S {
   String get failedToShareStatistics => '통계를 공유하지 못했어요. 다시 시도해 주세요';
 
   @override
+  String get editTargetSize => '용량 제한 변경';
+
+  @override
   String get targetSize => '목표 크기';
 
   @override

@@ -580,6 +580,9 @@ class SNl extends S {
       'statistieken konden niet worden gedeeld. probeer het opnieuw';
 
   @override
+  String get editTargetSize => 'limiet wijzigen';
+
+  @override
   String get targetSize => 'doelgrootte';
 
   @override

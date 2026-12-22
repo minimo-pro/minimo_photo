@@ -110,6 +110,12 @@ class CompressState {
       .whereType<String>()
       .toList();
   bool get usedCodecFallback => false;
+  bool get canEditFailedTarget =>
+      status == CompressStatus.done &&
+      settings.targetBytes != null &&
+      compressionError is TargetSizeUnreachable &&
+      successResults.isEmpty;
+
   bool get hasUnsavedResults =>
       status == CompressStatus.done && successResults.isNotEmpty && !isSaved;
 

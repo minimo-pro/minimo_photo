@@ -88,9 +88,9 @@ class _CompressionComparisonSheetState
                             fontSize: 14,
                           ),
                           selectedColor: CompressionUiColors.red,
-                          backgroundColor: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerHighest,
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
                           side: BorderSide(
                             color: selected
                                 ? CompressionUiColors.red

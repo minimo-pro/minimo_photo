@@ -101,9 +101,9 @@ class SelectedPhotosSummary extends StatelessWidget {
                               )
                             : RollingCounterText(
                                 value: estimatedSize!,
-                                formatter: (value) => Utils.formatSize(
-                                  value.toInt(),
-                                ).toLowerCase(),
+                                formatter: (value) =>
+                                    Utils.formatSize(value.toInt())
+                                        .toLowerCase(),
                                 style: TextStyle(
                                   color: CompressionUiColors.red,
                                   fontSize: compact ? 23 : 28,

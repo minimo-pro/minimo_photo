@@ -568,6 +568,9 @@ class SHi extends S {
       'आँकड़े साझा नहीं किए जा सके। फिर से कोशिश करें';
 
   @override
+  String get editTargetSize => 'सीमा बदलें';
+
+  @override
   String get targetSize => 'फ़ाइल का आकार';
 
   @override

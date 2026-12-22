@@ -594,6 +594,9 @@ class SRu extends S {
       'не удалось поделиться статистикой. попробуйте ещё раз';
 
   @override
+  String get editTargetSize => 'изменить лимит';
+
+  @override
   String get targetSize => 'до размера';
 
   @override

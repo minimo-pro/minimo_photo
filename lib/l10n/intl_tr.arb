@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "istatistikler paylaşılamadı. tekrar dene",
+  "editTargetSize": "sınırı değiştir",
   "targetSize": "hedef boyut",
   "perPhoto": "fotoğraf başına sınır",
   "skipWithinLimit": "{total} fotoğraftan zaten sınır içinde olan {count} tanesi atlanacak.",

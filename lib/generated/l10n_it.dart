@@ -582,6 +582,9 @@ class SIt extends S {
       'impossibile condividere le statistiche. riprova';
 
   @override
+  String get editTargetSize => 'modifica limite';
+
+  @override
   String get targetSize => 'dimensione';
 
   @override

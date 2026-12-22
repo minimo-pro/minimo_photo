@@ -34,9 +34,9 @@ Future<PhotoPickSource?> showPhotoPickSourceSheet(BuildContext context) {
                       width: double.infinity,
                       label: strings.pickFromGallery,
                       fontSize: 20,
-                      onPressed: () => Navigator.of(
-                        sheetContext,
-                      ).pop(PhotoPickSource.gallery),
+                      onPressed: () =>
+                          Navigator.of(sheetContext)
+                              .pop(PhotoPickSource.gallery),
                     ),
                     const SizedBox(height: 10),
                     AppActionButton(

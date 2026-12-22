@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "无法分享统计数据，请重试",
+  "editTargetSize": "修改上限",
   "targetSize": "目标大小",
   "perPhoto": "每张照片的大小上限",
   "skipWithinLimit": "共 {total} 张照片，将跳过已符合大小限制的 {count} 张。",

@@ -285,6 +285,7 @@
     }
   },
   "failedToShareStatistics": "आँकड़े साझा नहीं किए जा सके। फिर से कोशिश करें",
+  "editTargetSize": "सीमा बदलें",
   "targetSize": "फ़ाइल का आकार",
   "perPhoto": "हर फ़ोटो की सीमा",
   "skipWithinLimit": "{total} में से {count} फ़ोटो पहले से सीमा के अंदर हैं। इन्हें छोड़ दिया जाएगा।",
