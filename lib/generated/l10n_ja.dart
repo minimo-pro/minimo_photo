@@ -549,4 +549,30 @@ class SJa extends S {
 
   @override
   String get failedToShareStatistics => '統計を共有できませんでした。もう一度お試しください';
+
+  @override
+  String get editTargetSize => '上限を変更';
+
+  @override
+  String get targetSize => '目標サイズ';
+
+  @override
+  String get perPhoto => '写真ごとの上限';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total枚のうち、すでに上限以下の$count枚はスキップします。';
+  }
+
+  @override
+  String get allWithinLimit => 'すべての写真がすでに上限以下です。圧縮するには上限を下げてください。';
+
+  @override
+  String get smallerTarget => '元のサイズより小さい値を入力してください';
+
+  @override
+  String get targetUnreachable => '指定したサイズに収まりませんでした。上限を大きくしてください。';
+
+  @override
+  String get positiveTarget => '0より大きい値を入力してください';
 }

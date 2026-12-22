@@ -15,9 +15,8 @@ void main() {
       final sourceDirectory = await Directory(
         '${root.path}/${cached ? '12345678-1234-1234-1234-123456789012' : 'gallery'}',
       ).create();
-      final source = await File(
-        '${sourceDirectory.path}/photo.jpg',
-      ).writeAsBytes([1, 2]);
+      final source = await File('${sourceDirectory.path}/photo.jpg')
+          .writeAsBytes([1, 2]);
       const channel = MethodChannel('plugins.flutter.io/path_provider');
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (_) async => root.path);

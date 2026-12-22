@@ -552,4 +552,30 @@ class SKo extends S {
 
   @override
   String get failedToShareStatistics => '통계를 공유하지 못했어요. 다시 시도해 주세요';
+
+  @override
+  String get editTargetSize => '용량 제한 변경';
+
+  @override
+  String get targetSize => '목표 크기';
+
+  @override
+  String get perPhoto => '사진별 용량 제한';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '사진 $total개 중 이미 제한 용량 이내인 $count개는 건너뜁니다.';
+  }
+
+  @override
+  String get allWithinLimit => '모든 사진이 이미 제한 용량 이내입니다. 압축하려면 제한 용량을 낮추세요.';
+
+  @override
+  String get smallerTarget => '원본보다 작은 크기를 입력하세요';
+
+  @override
+  String get targetUnreachable => '지정한 용량에 맞출 수 없습니다. 더 큰 크기를 선택하세요.';
+
+  @override
+  String get positiveTarget => '0보다 큰 값을 입력하세요';
 }

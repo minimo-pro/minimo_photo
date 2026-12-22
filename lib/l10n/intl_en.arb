@@ -284,5 +284,23 @@
       }
     }
   },
-  "failedToShareStatistics": "couldn't share statistics. try again"
+  "failedToShareStatistics": "couldn't share statistics. try again",
+  "editTargetSize": "change limit",
+  "targetSize": "target size",
+  "perPhoto": "limit per photo",
+  "skipWithinLimit": "we’ll skip {count} of {total} photos already within the limit.",
+  "@skipWithinLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allWithinLimit": "all photos are already within the limit. enter a smaller size to compress them.",
+  "smallerTarget": "enter a smaller size",
+  "targetUnreachable": "couldn’t fit this photo within the limit. try a larger size.",
+  "positiveTarget": "enter a positive size"
 }

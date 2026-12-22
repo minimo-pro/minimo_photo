@@ -566,4 +566,32 @@ class SHi extends S {
   @override
   String get failedToShareStatistics =>
       'आँकड़े साझा नहीं किए जा सके। फिर से कोशिश करें';
+
+  @override
+  String get editTargetSize => 'सीमा बदलें';
+
+  @override
+  String get targetSize => 'फ़ाइल का आकार';
+
+  @override
+  String get perPhoto => 'हर फ़ोटो की सीमा';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total में से $count फ़ोटो पहले से सीमा के अंदर हैं। इन्हें छोड़ दिया जाएगा।';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'सभी फ़ोटो पहले से सीमा के अंदर हैं। कंप्रेस करने के लिए सीमा घटाएँ।';
+
+  @override
+  String get smallerTarget => 'छोटा आकार चुनें';
+
+  @override
+  String get targetUnreachable =>
+      'फ़ोटो इस सीमा में नहीं आ सकी। बड़ा आकार चुनें।';
+
+  @override
+  String get positiveTarget => 'शून्य से बड़ा आकार दर्ज करें';
 }

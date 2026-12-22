@@ -131,9 +131,9 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
                 DecoratedBox(
                   decoration: widget.actionStyle
                       ? BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerHighest,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
                           border: Border.all(
                             color: Theme.of(context).colorScheme.outline,
                           ),

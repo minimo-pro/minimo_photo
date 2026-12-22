@@ -60,9 +60,9 @@ class CompressionProgressView extends StatelessWidget {
                       key: ValueKey(state.compressionRunId),
                       value: progress,
                       minHeight: compact ? 6 : 7,
-                      backgroundColor: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerHighest,
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest,
                       color: CompressionUiColors.red,
                     ),
                   ),
@@ -180,7 +180,7 @@ class _ProgressSizeComparison extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estimatedSize = state.estimatedSize;
+    final estimatedSize = state.displayEstimatedSize;
 
     return SizedBox(
       width: double.infinity,

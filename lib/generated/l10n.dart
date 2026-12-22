@@ -1081,6 +1081,54 @@ abstract class S {
   /// In en, this message translates to:
   /// **'couldn\'t share statistics. try again'**
   String get failedToShareStatistics;
+
+  /// No description provided for @editTargetSize.
+  ///
+  /// In en, this message translates to:
+  /// **'change limit'**
+  String get editTargetSize;
+
+  /// No description provided for @targetSize.
+  ///
+  /// In en, this message translates to:
+  /// **'target size'**
+  String get targetSize;
+
+  /// No description provided for @perPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'limit per photo'**
+  String get perPhoto;
+
+  /// No description provided for @skipWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'we’ll skip {count} of {total} photos already within the limit.'**
+  String skipWithinLimit(int count, int total);
+
+  /// No description provided for @allWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'all photos are already within the limit. enter a smaller size to compress them.'**
+  String get allWithinLimit;
+
+  /// No description provided for @smallerTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'enter a smaller size'**
+  String get smallerTarget;
+
+  /// No description provided for @targetUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn’t fit this photo within the limit. try a larger size.'**
+  String get targetUnreachable;
+
+  /// No description provided for @positiveTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'enter a positive size'**
+  String get positiveTarget;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:minimo_photo/features/compression/bloc/compress_bloc.dart';
 import 'package:minimo_photo/features/compression/bloc/compress_state.dart';
 import 'package:minimo_photo/features/compression/domain/compression_result.dart';
+import 'package:minimo_photo/features/compression/domain/compression_settings.dart';
 import 'package:minimo_photo/features/compression/domain/picked_photo.dart';
 import 'package:minimo_photo/features/compression/presentation/compress_screen.dart';
 import 'package:minimo_photo/features/compression/presentation/widgets/compression_settings_view.dart';
@@ -16,6 +17,72 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('change limit reopens the same batch without retrying', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    const photo = PickedPhoto(
+      path: 'assets/logo/logo.png',
+      name: 'photo.png',
+      size: 3000000,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: const [
+          S.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: S.supportedLocales,
+        home: const CompressScreen(
+          initialPhotos: [photo],
+          initialSettings: CompressionSettings(
+            targetBytes: 1250000,
+            keepExif: false,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final bloc = tester
+        .element(find.byType(CompressionSettingsView))
+        .read<CompressBloc>();
+    bloc.emit(
+      bloc.state.copyWith(
+        status: CompressStatus.done,
+        thumbnailPaths: [photo.path],
+        progress: 1,
+        compressionError: const TargetSizeUnreachable(),
+        photoStatuses: [PhotoCompressionStatus.failed],
+        results: const [
+          CompressedPhoto(
+            source: photo,
+            result: CompressionResult(success: false),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('try again'), findsNothing);
+    await tester.tap(find.text('change limit'));
+    await tester.pumpAndSettle();
+
+    expect(bloc.state.status, CompressStatus.ready);
+    expect(bloc.state.photos, [photo]);
+    expect(bloc.state.thumbnailPaths, [photo.path]);
+    expect(bloc.state.settings.keepExif, isFalse);
+    expect(bloc.state.results, isEmpty);
+    expect(bloc.state.compressionError, isNull);
+    expect(bloc.state.progress, 0);
+    expect(bloc.state.photoStatuses, [PhotoCompressionStatus.waiting]);
+    final field = find.byType(TextField);
+    expect(tester.widget<TextField>(field).controller!.text, '1.25');
+    await tester.ensureVisible(field);
+    await tester.enterText(field, '2');
+    await tester.pumpAndSettle();
+    expect(bloc.state.settings.targetBytes, 2000000);
+  });
+
   for (final saved in [false, true]) {
     testWidgets('exit confirmation for results: saved=$saved', (tester) async {
       SharedPreferences.setMockInitialValues({

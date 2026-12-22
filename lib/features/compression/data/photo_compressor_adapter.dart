@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -26,6 +27,10 @@ class PhotoCompressorAdapter {
     final stopwatch = Stopwatch()..start();
     final input = File(inputPath);
     final originalSize = await input.length();
+    final target = settings.targetBytes;
+    if (target != null && originalSize <= target) {
+      return CompressionResult(success: false, originalSize: originalSize);
+    }
     final format = _formatFor(originalName);
     final outputPath = await _createOutputPath(
       originalName,
@@ -35,28 +40,16 @@ class PhotoCompressorAdapter {
     onProgress?.call(0);
 
     try {
-      final output = await _encode(inputPath, outputPath, format, settings);
-      if (output == null) throw StateError('Photo compression failed');
-
-      if (path.normalize(output.path) != path.normalize(outputPath)) {
-        throw StateError('Photo compression returned an unowned path');
-      }
       final outputFile = File(outputPath);
-      if (generation != _cancelGeneration) {
-        if (await outputFile.exists()) await outputFile.delete();
-        throw StateError('Photo compression cancelled');
-      }
-      if (!await outputFile.exists()) {
-        throw StateError('Photo compression produced no file');
-      }
-
-      if ((Platform.isIOS || Platform.isAndroid) &&
-          AppSettingsService.instance.removeLocation && settings.keepExif) {
-        await _photosChannel.invokeMethod<void>('removeLocation', outputPath);
-      }
-
+      final outputSize = await _encode(
+        inputPath,
+        outputPath,
+        format,
+        settings,
+        limit: target == null ? null : math.min(target, originalSize * 9 ~/ 10),
+        isCancelled: () => generation != _cancelGeneration,
+      );
       onProgress?.call(1);
-      final outputSize = await outputFile.length();
       final success = isUsefulCompression(originalSize, outputSize);
       if (!success) {
         await outputFile.delete();
@@ -84,6 +77,10 @@ class PhotoCompressorAdapter {
     CompressionSettings settings, {
     bool Function()? isCancelled,
   }) async {
+    // Target mode previews the per-photo cap without running the encoder.
+    if (settings.targetBytes != null) {
+      return settings.targetTotal(photos.map((photo) => photo.size));
+    }
     var total = 0;
     for (final photo in photos) {
       if (isCancelled?.call() == true) return null;
@@ -94,15 +91,15 @@ class PhotoCompressorAdapter {
         'photo.${_extensionFor(format)}',
       );
       try {
-        final output = await _encode(photo.path, outputPath, format, settings);
-        if (isCancelled?.call() == true) return null;
-        if (output == null) return null;
-        if ((Platform.isIOS || Platform.isAndroid) &&
-            AppSettingsService.instance.removeLocation && settings.keepExif) {
-          await _photosChannel.invokeMethod<void>('removeLocation', outputPath);
-        }
         final originalSize = await File(photo.path).length();
-        final outputSize = await File(output.path).length();
+        final outputSize = await _encode(
+          photo.path,
+          outputPath,
+          format,
+          settings,
+          isCancelled: isCancelled,
+        );
+        if (isCancelled?.call() == true) return null;
         total += isUsefulCompression(originalSize, outputSize)
             ? outputSize
             : photo.size;
@@ -137,51 +134,83 @@ class PhotoCompressorAdapter {
     CompressFormat.jpeg => 'jpg',
   };
 
-  Future<XFile?> _encode(
+  Future<(int, int)?> _dimensions(String inputPath) async {
+    try {
+      final buffer = await ui.ImmutableBuffer.fromFilePath(inputPath);
+      try {
+        final descriptor = await ui.ImageDescriptor.encoded(buffer);
+        try {
+          return (descriptor.width, descriptor.height);
+        } finally {
+          descriptor.dispose();
+        }
+      } finally {
+        buffer.dispose();
+      }
+    } on Exception {
+      // Native codec may support formats that Flutter cannot inspect.
+      return null;
+    }
+  }
+
+  Future<int> _encode(
     String inputPath,
     String outputPath,
     CompressFormat format,
-    CompressionSettings settings,
-  ) async {
-    var targetWidth = 100000;
-    var targetHeight = 100000;
-    if (settings.maxDimension case final limit?) {
-      try {
-        final buffer = await ui.ImmutableBuffer.fromFilePath(inputPath);
-        try {
-          final descriptor = await ui.ImageDescriptor.encoded(buffer);
-          try {
-            final width = descriptor.width;
-            final height = descriptor.height;
-            if (width > limit || height > limit) {
-              targetWidth = (width * limit ~/ (width > height ? width : height))
-                  .clamp(1, limit);
-              targetHeight =
-                  (height * limit ~/ (width > height ? width : height)).clamp(
-                    1,
-                    limit,
-                  );
-            }
-          } finally {
-            descriptor.dispose();
-          }
-        } finally {
-          buffer.dispose();
-        }
-      } on Exception {
-        // Native codec may support formats that Flutter cannot inspect.
+    CompressionSettings settings, {
+    int? limit,
+    bool Function()? isCancelled,
+  }) async {
+    final dimensions = limit != null || settings.maxDimension != null
+        ? await _dimensions(inputPath)
+        : null;
+    final (width, height) = dimensions ?? (100000, 100000);
+    final longest = math.max(width, height);
+    var side = limit == null ? settings.maxDimension ?? longest : longest;
+    var quality = limit == null ? settings.quality : 90;
+    final file = File(outputPath);
+    for (var attempt = 0; attempt < 8; attempt++) {
+      if (isCancelled?.call() == true) {
+        throw StateError('Photo compression cancelled');
+      }
+      final resize = dimensions != null && side < longest;
+      final output = await FlutterImageCompress.compressAndGetFile(
+        inputPath,
+        outputPath,
+        quality: quality,
+        minWidth: resize ? math.max(1, width * side ~/ longest) : 100000,
+        minHeight: resize ? math.max(1, height * side ~/ longest) : 100000,
+        format: format,
+        keepExif: settings.keepExif,
+        autoCorrectionAngle: true,
+      );
+      if (output == null) throw StateError('Photo compression failed');
+      if (path.normalize(output.path) != path.normalize(outputPath)) {
+        throw StateError('Photo compression returned an unowned path');
+      }
+      if (isCancelled?.call() == true) {
+        throw StateError('Photo compression cancelled');
+      }
+      if ((Platform.isIOS || Platform.isAndroid) &&
+          AppSettingsService.instance.removeLocation &&
+          settings.keepExif) {
+        await _photosChannel.invokeMethod<void>('removeLocation', outputPath);
+      }
+      final size = await file.length();
+      if (size == 0) throw StateError('Empty photo output');
+      if (limit == null || size <= limit) return size;
+      await file.delete();
+
+      // Always retry from the original. PNG quality can be ignored by the codec.
+      if (format != CompressFormat.png && quality > 70) {
+        quality -= 10;
+      } else {
+        if (dimensions == null || side <= 1) break;
+        // File size roughly follows pixel count. Leave room for metadata.
+        side = math.max(1, (side * math.sqrt(limit / size) * 0.94).floor());
       }
     }
-    return FlutterImageCompress.compressAndGetFile(
-      inputPath,
-      outputPath,
-      quality: settings.quality,
-      minWidth: targetWidth,
-      minHeight: targetHeight,
-      format: format,
-      keepExif: settings.keepExif,
-      autoCorrectionAngle: true,
-    );
+    throw const TargetSizeUnreachable();
   }
 
   Future<Directory> _createWorkDirectory() async {

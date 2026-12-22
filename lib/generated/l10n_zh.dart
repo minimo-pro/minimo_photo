@@ -539,4 +539,30 @@ class SZh extends S {
 
   @override
   String get failedToShareStatistics => '无法分享统计数据，请重试';
+
+  @override
+  String get editTargetSize => '修改上限';
+
+  @override
+  String get targetSize => '目标大小';
+
+  @override
+  String get perPhoto => '每张照片的大小上限';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '共 $total 张照片，将跳过已符合大小限制的 $count 张。';
+  }
+
+  @override
+  String get allWithinLimit => '所有照片都已符合大小限制。请调低上限以进行压缩。';
+
+  @override
+  String get smallerTarget => '请输入更小的大小';
+
+  @override
+  String get targetUnreachable => '无法压缩到指定大小，请调高大小上限。';
+
+  @override
+  String get positiveTarget => '请输入大于零的值';
 }

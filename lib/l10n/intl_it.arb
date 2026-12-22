@@ -284,5 +284,13 @@
       }
     }
   },
-  "failedToShareStatistics": "impossibile condividere le statistiche. riprova"
+  "failedToShareStatistics": "impossibile condividere le statistiche. riprova",
+  "editTargetSize": "modifica limite",
+  "targetSize": "dimensione",
+  "perPhoto": "limite per foto",
+  "skipWithinLimit": "salteremo {count} foto su {total} perché rientrano già nel limite.",
+  "allWithinLimit": "tutte le foto rientrano già nel limite. riducilo per comprimerle.",
+  "smallerTarget": "scegli una dimensione inferiore",
+  "targetUnreachable": "impossibile rispettare il limite. scegli una dimensione maggiore.",
+  "positiveTarget": "inserisci un valore positivo"
 }

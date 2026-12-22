@@ -582,4 +582,32 @@ class SEn extends S {
 
   @override
   String get failedToShareStatistics => 'couldn\'t share statistics. try again';
+
+  @override
+  String get editTargetSize => 'change limit';
+
+  @override
+  String get targetSize => 'target size';
+
+  @override
+  String get perPhoto => 'limit per photo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we’ll skip $count of $total photos already within the limit.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'all photos are already within the limit. enter a smaller size to compress them.';
+
+  @override
+  String get smallerTarget => 'enter a smaller size';
+
+  @override
+  String get targetUnreachable =>
+      'couldn’t fit this photo within the limit. try a larger size.';
+
+  @override
+  String get positiveTarget => 'enter a positive size';
 }

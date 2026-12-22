@@ -70,6 +70,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     _handle<CompressPhotosAdded>(_onPhotosAdded);
     _handle<CompressSimpleQualityChanged>(_onSimpleQualityChanged);
     _handle<CompressSettingsChanged>(_onSettingsChanged);
+    _handle<CompressEditTargetRequested>((_, emit) {
+      if (state.canEditFailedTarget) _returnToSettings(emit);
+    });
     _handle<CompressStarted>(_onStarted);
     _handle<CompressProgressChanged>(_onProgressChanged);
     _handle<CompressCancelled>(_onCancelled);
@@ -149,6 +152,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
   void _requestEstimate() {
     _estimateRunId++;
     _estimateDebounce?.cancel();
+    if (state.settings.targetBytes != null) return;
     _estimateDebounce = Timer(
       const Duration(milliseconds: 100),
       () => add(const CompressEstimateRequested()),
@@ -160,6 +164,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     Emitter<CompressState> emit,
   ) async {
     if (state.status != CompressStatus.ready) return;
+    if (state.settings.targetBytes != null) return;
     final runId = ++_estimateRunId;
     emit(state.copyWith(isEstimating: true));
     final estimate = await _photoCompressorAdapter.estimateCompressedSize(
@@ -224,7 +229,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
           ),
         ],
         clearEstimatedSize: true,
-        isEstimating: true,
+        isEstimating: state.settings.targetBytes == null,
       ),
     );
     add(const CompressThumbnailsRequested());
@@ -255,7 +260,13 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     if (event.settings.keepExif != state.settings.keepExif) {
       unawaited(_appSettings.setKeepExif(event.settings.keepExif));
     }
-    emit(state.copyWith(settings: event.settings, isEstimating: true));
+    emit(
+      state.copyWith(
+        settings: event.settings,
+        isEstimating: event.settings.targetBytes == null,
+        clearEstimatedSize: event.settings.targetBytes != null,
+      ),
+    );
     _requestEstimate();
   }
 
@@ -266,6 +277,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     if (state.photos.isEmpty || state.status == CompressStatus.processing) {
       return;
     }
+    if (state.settings.targetBytes != null && state.targetTotal == null) return;
     _savedOutputPaths.clear();
     _replacementSourceIdentifiers.clear();
     _deletedSourceIdentifiers.clear();
@@ -466,7 +478,10 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
       keep: state.photos.map((photo) => photo.path).toSet()
         ..addAll(state.thumbnailPaths.whereType<String>()),
     );
-    if (_closing) return;
+    if (!_closing) _returnToSettings(emit);
+  }
+
+  void _returnToSettings(Emitter<CompressState> emit) {
     emit(
       state.copyWith(
         status: CompressStatus.ready,

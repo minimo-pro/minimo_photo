@@ -28,9 +28,8 @@ void main() {
     root = await Directory.systemTemp.createTemp('batch_cleanup_');
     await Directory('${root.path}/picked_photos').create();
     await Directory('${root.path}/minimo_photo').create();
-    source = await File(
-      '${root.path}/picked_photos/source.jpg',
-    ).writeAsBytes([1, 2]);
+    source = await File('${root.path}/picked_photos/source.jpg')
+        .writeAsBytes([1, 2]);
     codec = _Compressor(root);
     background = _Background();
   });

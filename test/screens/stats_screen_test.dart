@@ -27,7 +27,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({
       'stats_compressed_photos': count,
-      'stats_saved_bytes': count == 0 ? 0 : 128 * 1024 * 1024,
+      'stats_saved_bytes': count == 0 ? 0 : 128_000_000,
     });
     await tester.pumpWidget(
       MaterialApp(

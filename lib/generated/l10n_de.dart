@@ -580,4 +580,32 @@ class SDe extends S {
   @override
   String get failedToShareStatistics =>
       'statistik konnte nicht geteilt werden. versuche es erneut';
+
+  @override
+  String get editTargetSize => 'Limit ändern';
+
+  @override
+  String get targetSize => 'zielgröße';
+
+  @override
+  String get perPhoto => 'Limit pro Foto';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'wir überspringen $count von $total Fotos, die das Limit bereits einhalten.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'alle Fotos liegen bereits im Limit. wähle zum Komprimieren ein kleineres Limit.';
+
+  @override
+  String get smallerTarget => 'kleinere Größe wählen';
+
+  @override
+  String get targetUnreachable =>
+      'das Foto ist zu groß für dieses Limit. wähle eine größere Zielgröße.';
+
+  @override
+  String get positiveTarget => 'Größe über null eingeben';
 }

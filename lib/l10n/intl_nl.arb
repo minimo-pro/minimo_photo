@@ -284,5 +284,13 @@
       }
     }
   },
-  "failedToShareStatistics": "statistieken konden niet worden gedeeld. probeer het opnieuw"
+  "failedToShareStatistics": "statistieken konden niet worden gedeeld. probeer het opnieuw",
+  "editTargetSize": "limiet wijzigen",
+  "targetSize": "doelgrootte",
+  "perPhoto": "limiet per foto",
+  "skipWithinLimit": "we slaan {count} van de {total} foto’s over die al binnen de limiet vallen.",
+  "allWithinLimit": "alle foto’s vallen al binnen de limiet. verlaag de limiet om ze te comprimeren.",
+  "smallerTarget": "kies een kleiner formaat",
+  "targetUnreachable": "de foto past niet binnen de limiet. kies een groter formaat.",
+  "positiveTarget": "voer een positieve waarde in"
 }
