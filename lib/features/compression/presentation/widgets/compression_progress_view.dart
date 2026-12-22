@@ -180,7 +180,7 @@ class _ProgressSizeComparison extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estimatedSize = state.estimatedSize;
+    final estimatedSize = state.displayEstimatedSize;
 
     return SizedBox(
       width: double.infinity,

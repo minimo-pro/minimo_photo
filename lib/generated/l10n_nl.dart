@@ -578,4 +578,29 @@ class SNl extends S {
   @override
   String get failedToShareStatistics =>
       'statistieken konden niet worden gedeeld. probeer het opnieuw';
+
+  @override
+  String get targetSize => 'doelgrootte';
+
+  @override
+  String get perPhoto => 'limiet per foto';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we slaan $count van de $total foto’s over die al binnen de limiet vallen.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'alle foto’s vallen al binnen de limiet. verlaag de limiet om ze te comprimeren.';
+
+  @override
+  String get smallerTarget => 'kies een kleiner formaat';
+
+  @override
+  String get targetUnreachable =>
+      'de foto past niet binnen de limiet. kies een groter formaat.';
+
+  @override
+  String get positiveTarget => 'voer een positieve waarde in';
 }

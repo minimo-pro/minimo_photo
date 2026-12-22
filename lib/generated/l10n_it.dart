@@ -580,4 +580,29 @@ class SIt extends S {
   @override
   String get failedToShareStatistics =>
       'impossibile condividere le statistiche. riprova';
+
+  @override
+  String get targetSize => 'dimensione';
+
+  @override
+  String get perPhoto => 'limite per foto';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'salteremo $count foto su $total perché rientrano già nel limite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tutte le foto rientrano già nel limite. riducilo per comprimerle.';
+
+  @override
+  String get smallerTarget => 'scegli una dimensione inferiore';
+
+  @override
+  String get targetUnreachable =>
+      'impossibile rispettare il limite. scegli una dimensione maggiore.';
+
+  @override
+  String get positiveTarget => 'inserisci un valore positivo';
 }

@@ -284,5 +284,12 @@
       }
     }
   },
-  "failedToShareStatistics": "統計を共有できませんでした。もう一度お試しください"
+  "failedToShareStatistics": "統計を共有できませんでした。もう一度お試しください",
+  "targetSize": "目標サイズ",
+  "perPhoto": "写真ごとの上限",
+  "skipWithinLimit": "{total}枚のうち、すでに上限以下の{count}枚はスキップします。",
+  "allWithinLimit": "すべての写真がすでに上限以下です。圧縮するには上限を下げてください。",
+  "smallerTarget": "元のサイズより小さい値を入力してください",
+  "targetUnreachable": "指定したサイズに収まりませんでした。上限を大きくしてください。",
+  "positiveTarget": "0より大きい値を入力してください"
 }

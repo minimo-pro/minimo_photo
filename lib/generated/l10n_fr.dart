@@ -578,4 +578,29 @@ class SFr extends S {
   @override
   String get failedToShareStatistics =>
       'impossible de partager les statistiques. réessaie';
+
+  @override
+  String get targetSize => 'taille cible';
+
+  @override
+  String get perPhoto => 'limite par photo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'photos ignorées car déjà dans la limite : $count sur $total.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'toutes les photos respectent déjà la limite. réduisez-la pour les compresser.';
+
+  @override
+  String get smallerTarget => 'indiquez une taille inférieure';
+
+  @override
+  String get targetUnreachable =>
+      'impossible de respecter la limite. choisissez une taille plus grande.';
+
+  @override
+  String get positiveTarget => 'indiquez une taille positive';
 }

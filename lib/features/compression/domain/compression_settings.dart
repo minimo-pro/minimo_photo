@@ -1,26 +1,44 @@
 class CompressionSettings {
+  final int? targetBytes;
   final int quality;
   final int? maxDimension;
   final bool keepExif;
 
   const CompressionSettings({
+    this.targetBytes,
     this.quality = 82,
     this.maxDimension = 2560,
     this.keepExif = true,
   });
 
   CompressionSettings copyWith({
+    Object? targetBytes = _unset,
     int? quality,
     Object? maxDimension = _unset,
     bool? keepExif,
   }) {
     return CompressionSettings(
+      targetBytes: targetBytes == _unset
+          ? this.targetBytes
+          : targetBytes as int?,
       quality: quality ?? this.quality,
       maxDimension: maxDimension == _unset
           ? this.maxDimension
           : maxDimension as int?,
       keepExif: keepExif ?? this.keepExif,
     );
+  }
+
+  int? targetTotal(Iterable<int> sizes) {
+    final limit = targetBytes;
+    if (limit == null || limit <= 0) return null;
+    var total = 0;
+    var needsCompression = false;
+    for (final size in sizes) {
+      if (size > limit) needsCompression = true;
+      total += size.clamp(0, limit);
+    }
+    return needsCompression ? total : null;
   }
 
   SimpleCompressionQuality get simpleQuality {

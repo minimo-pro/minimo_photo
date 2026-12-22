@@ -6,6 +6,7 @@ import 'package:minimo_photo/features/compression/bloc/compress_state.dart';
 import 'package:minimo_photo/features/compression/data/photo_compressor_adapter.dart';
 import 'package:minimo_photo/features/compression/domain/compression_settings.dart';
 import 'package:minimo_photo/features/compression/domain/picked_photo.dart';
+import 'package:minimo_photo/features/compression/presentation/widgets/compression_bottom_actions.dart';
 import 'package:minimo_photo/features/compression/presentation/widgets/compression_mode_switch.dart';
 import 'package:minimo_photo/features/compression/presentation/widgets/compression_settings_view.dart';
 import 'package:minimo_photo/generated/l10n.dart';
@@ -76,6 +77,70 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('maximum dimension'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('target validates per photo and clears on advanced mode', (
+    tester,
+  ) async {
+    const mb = 1_000_000;
+    final bloc = CompressBloc(
+      initialPhotos: const [
+        PickedPhoto(path: 'a.jpg', name: 'a.jpg', size: mb * 2),
+        PickedPhoto(path: 'b.jpg', name: 'b.jpg', size: mb ~/ 4),
+      ],
+      photoCompressorAdapter: _FakePhotoCompressorAdapter(),
+    );
+    addTearDown(bloc.close);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          S.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: S.supportedLocales,
+        home: BlocProvider.value(
+          value: bloc,
+          child: Scaffold(
+            body: BlocBuilder<CompressBloc, CompressState>(
+              builder: (_, state) =>
+                  CompressionSettingsView(state: state, onAddPhotos: () {}),
+            ),
+          ),
+        ),
+      ),
+    );
+    final field = find.byType(TextField);
+    await tester.ensureVisible(field);
+    Future<void> enter(String value) async {
+      await tester.enterText(field, value);
+      await tester.pumpAndSettle();
+    }
+
+    bool enabled() =>
+        tester
+            .widget<CompressionBottomActions>(
+              find.byType(CompressionBottomActions),
+            )
+            .onCompress !=
+        null;
+    await enter('0');
+    expect(enabled(), isFalse);
+    await enter('2');
+    expect(enabled(), isFalse);
+    await enter('20');
+    expect(bloc.state.settings.targetBytes, 20_000_000);
+    await enter('1.01');
+    expect(bloc.state.settings.targetBytes, 1_010_000);
+    await enter('0,5');
+    expect(bloc.state.settings.targetBytes, 500_000);
+    expect(bloc.state.displayEstimatedSize, 750_000);
+    expect(bloc.state.targetTotal, mb * 3 ~/ 4);
+    expect(enabled(), isTrue);
+    expect(find.textContaining('1 of 2'), findsOneWidget);
+    await tester.ensureVisible(find.text('advanced'));
+    await tester.tap(find.text('advanced'));
+    await tester.pumpAndSettle();
+    expect(bloc.state.settings.targetBytes, isNull);
   });
 
   testWidgets('advanced sliders accept values between old presets', (

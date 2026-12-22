@@ -10,6 +10,21 @@ Simple presets:
 | Medium | 82 | 2560 px |
 | Low | 72 | 1600 px |
 
+All user-facing file sizes use decimal units from `Utils` (1 KB = 1,000 bytes,
+1 MB = 1,000,000 bytes, 1 GB = 1,000,000,000 bytes). Only the display rounds
+to one decimal place. Statistics and compression checks use whole bytes.
+
+The fourth simple option sets a size limit in MB per photo. Input accepts
+a comma or period and up to two fractional digits (0.01 MB = 10,000 bytes).
+At 20 MB, 20,000,000 bytes already fits and 20,000,001 requires compression.
+The encoder checks the actual file length after metadata processing.
+The preview sums each source size capped at the limit. Files already within
+the limit are skipped. The encoder retries from the original up to eight
+attempts, lowering quality from 90 to 70 and then reducing dimensions.
+PNG goes straight to resizing. The measured output must meet both the limit
+and the 10% savings threshold. An unreachable limit leaves no output.
+Selecting a preset or entering advanced mode clears the limit.
+
 Advanced mode exposes quality `60–95`, original or fixed maximum dimension,
 and EXIF preservation.
 
@@ -32,7 +47,7 @@ may be skipped even when other photos in the batch compress successfully.
 2. `PhotoFileAdapter` returns `PickedPhoto` models. The settings selected
    during import remain in `CompressBloc` when the photos arrive.
 3. `CompressBloc` deduplicates by name and size and prepares thumbnails.
-4. Size estimate runs the native encoder with the selected settings, measures
+4. For presets and advanced settings, the size estimate runs the native encoder with the selected settings, measures
    each temporary output, then deletes it. Items below 10% savings count at
    their selected size, matching the total shown in the UI even if the file
    size changed after selection. The first calculation uses a placeholder in

@@ -573,4 +573,29 @@ class STr extends S {
   @override
   String get failedToShareStatistics =>
       'istatistikler paylaşılamadı. tekrar dene';
+
+  @override
+  String get targetSize => 'hedef boyut';
+
+  @override
+  String get perPhoto => 'fotoğraf başına sınır';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total fotoğraftan zaten sınır içinde olan $count tanesi atlanacak.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tüm fotoğraflar zaten sınır içinde. sıkıştırmak için sınırı düşür.';
+
+  @override
+  String get smallerTarget => 'daha küçük bir boyut girin';
+
+  @override
+  String get targetUnreachable =>
+      'fotoğraf sınıra sığmadı. daha büyük bir boyut seçin.';
+
+  @override
+  String get positiveTarget => 'pozitif bir değer girin';
 }

@@ -592,4 +592,29 @@ class SRu extends S {
   @override
   String get failedToShareStatistics =>
       'не удалось поделиться статистикой. попробуйте ещё раз';
+
+  @override
+  String get targetSize => 'до размера';
+
+  @override
+  String get perPhoto => 'лимит на каждое фото';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'уже в пределах лимита — $count из $total фото. сожмём только остальные.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'все фото уже укладываются в лимит. для сжатия уменьшите его.';
+
+  @override
+  String get smallerTarget => 'укажите размер меньше исходного';
+
+  @override
+  String get targetUnreachable =>
+      'не удалось уложиться в лимит. укажите размер побольше.';
+
+  @override
+  String get positiveTarget => 'укажите размер больше нуля';
 }

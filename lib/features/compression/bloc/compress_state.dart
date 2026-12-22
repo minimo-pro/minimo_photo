@@ -84,9 +84,18 @@ class CompressState {
     currentPhotoProgress: 0,
     elapsed: Duration.zero,
     settings: settings,
-    isEstimating: photos.isNotEmpty,
+    isEstimating: photos.isNotEmpty && settings.targetBytes == null,
     isSaving: false,
   );
+
+  bool canTarget(int bytes) =>
+      bytes > 0 && photos.any((photo) => photo.size > bytes);
+
+  int? get targetTotal =>
+      settings.targetTotal(photos.map((photo) => photo.size));
+
+  int? get displayEstimatedSize =>
+      settings.targetBytes == null ? estimatedSize : targetTotal;
 
   double get displayProgress => progress.clamp(0, 1);
   int get totalOriginalSize => photos.fold(0, (sum, photo) => sum + photo.size);

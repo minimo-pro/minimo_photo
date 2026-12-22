@@ -284,5 +284,12 @@
       }
     }
   },
-  "failedToShareStatistics": "istatistikler paylaşılamadı. tekrar dene"
+  "failedToShareStatistics": "istatistikler paylaşılamadı. tekrar dene",
+  "targetSize": "hedef boyut",
+  "perPhoto": "fotoğraf başına sınır",
+  "skipWithinLimit": "{total} fotoğraftan zaten sınır içinde olan {count} tanesi atlanacak.",
+  "allWithinLimit": "tüm fotoğraflar zaten sınır içinde. sıkıştırmak için sınırı düşür.",
+  "smallerTarget": "daha küçük bir boyut girin",
+  "targetUnreachable": "fotoğraf sınıra sığmadı. daha büyük bir boyut seçin.",
+  "positiveTarget": "pozitif bir değer girin"
 }

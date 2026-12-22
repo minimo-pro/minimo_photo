@@ -576,4 +576,29 @@ class SEs extends S {
   @override
   String get failedToShareStatistics =>
       'no se pudieron compartir las estadísticas. inténtalo de nuevo';
+
+  @override
+  String get targetSize => 'tamaño final';
+
+  @override
+  String get perPhoto => 'límite por foto';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'omitiremos $count de $total fotos que ya cumplen el límite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'todas las fotos cumplen el límite. redúcelo para comprimirlas.';
+
+  @override
+  String get smallerTarget => 'elige un tamaño menor';
+
+  @override
+  String get targetUnreachable =>
+      'no se pudo alcanzar el límite. elige un tamaño mayor.';
+
+  @override
+  String get positiveTarget => 'introduce un tamaño positivo';
 }

@@ -1,3 +1,7 @@
+class TargetSizeUnreachable implements Exception {
+  const TargetSizeUnreachable();
+}
+
 class CompressionResult {
   final bool success;
   final int? originalSize;

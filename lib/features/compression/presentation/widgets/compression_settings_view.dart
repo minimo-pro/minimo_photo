@@ -25,6 +25,7 @@ import 'compression_bottom_actions.dart';
 import 'compression_mode_switch.dart';
 import 'selected_photos_summary.dart';
 import 'simple_quality_card.dart';
+import 'target_size_card.dart';
 
 class CompressionSettingsView extends StatefulWidget {
   final CompressState state;
@@ -92,11 +93,12 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
-    final estimatedSize = state.estimatedSize;
+    final targeting = state.settings.targetBytes != null;
+    final estimatedSize = state.displayEstimatedSize;
     final savingsPercent = estimatedSize == null || state.totalOriginalSize == 0
         ? null
         : ((1 - estimatedSize / state.totalOriginalSize) * 100)
-              .clamp(0, 99)
+              .clamp(targeting ? 1 : 0, 99)
               .round();
     final initialImport = widget.isImporting && state.photos.isEmpty;
 
@@ -135,9 +137,9 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
                                         Text(
                                           S.of(context).loadingManyPhotosHint,
                                           textAlign: TextAlign.center,
-                                          style: Theme.of(
-                                            context,
-                                          ).textTheme.bodyMedium,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium,
                                         ),
                                       ],
                                     ),
@@ -156,7 +158,17 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
                           SizedBox(height: compact ? 14 : 22),
                           CompressionModeSwitch(
                             value: _mode,
-                            onChanged: (value) => setState(() => _mode = value),
+                            onChanged: (value) {
+                              if (targeting &&
+                                  value == CompressionOptionsMode.advanced) {
+                                context.read<CompressBloc>().add(
+                                  CompressSettingsChanged(
+                                    state.settings.copyWith(targetBytes: null),
+                                  ),
+                                );
+                              }
+                              setState(() => _mode = value);
+                            },
                           ),
                           SizedBox(height: compact ? 14 : 24),
                           SpringTabContent(
@@ -217,7 +229,9 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
           isImporting: widget.isImporting,
           importProgress: widget.importProgress,
           onCompress:
-              widget.isImporting || state.isEstimating || savingsPercent == 0
+              widget.isImporting ||
+                  state.isEstimating ||
+                  (targeting ? estimatedSize == null : savingsPercent == 0)
               ? null
               : () => context.read<CompressBloc>().add(const CompressStarted()),
         ),
@@ -310,9 +324,9 @@ class _PinnedSizeSummary extends StatelessWidget {
                                     )
                                   : RollingCounterText(
                                       value: estimatedSize!,
-                                      formatter: (value) => Utils.formatSize(
-                                        value.toInt(),
-                                      ).toLowerCase(),
+                                      formatter: (value) =>
+                                          Utils.formatSize(value.toInt())
+                                              .toLowerCase(),
                                       style: const TextStyle(
                                         color: CompressionUiColors.red,
                                         fontSize: 20,
@@ -373,7 +387,9 @@ class _SimpleOptions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = S.of(context);
-    final selected = state.settings.simpleQuality;
+    final selected = state.settings.targetBytes == null
+        ? state.settings.simpleQuality
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -412,6 +428,8 @@ class _SimpleOptions extends StatelessWidget {
           onSelected: _onSelected(context),
           compact: compact,
         ),
+        SizedBox(height: compact ? 12 : 21),
+        TargetSizeCard(state: state, compact: compact),
       ],
     );
   }

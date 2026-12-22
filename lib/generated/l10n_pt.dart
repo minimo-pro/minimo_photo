@@ -581,4 +581,29 @@ class SPt extends S {
   @override
   String get failedToShareStatistics =>
       'não foi possível compartilhar as estatísticas. tente novamente';
+
+  @override
+  String get targetSize => 'tamanho alvo';
+
+  @override
+  String get perPhoto => 'limite por foto';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'vamos pular $count de $total fotos que já estão dentro do limite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'todas as fotos já estão dentro do limite. reduza o limite para compactá-las.';
+
+  @override
+  String get smallerTarget => 'escolha um tamanho menor';
+
+  @override
+  String get targetUnreachable =>
+      'não foi possível atingir o limite. escolha um tamanho maior.';
+
+  @override
+  String get positiveTarget => 'insira um tamanho positivo';
 }

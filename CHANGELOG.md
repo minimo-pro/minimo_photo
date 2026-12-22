@@ -4,7 +4,8 @@
 
 ### Added
 
-* Remember the quality preset and EXIF setting across sessions and shared imports. On iOS, remember whether to save beside the original when gallery metadata is available. Replacing an original always requires an explicit choice.
+* Set a size limit in MB per photo. minimo adjusts quality and dimensions automatically and skips photos already within the limit.
+* Remember the quality preset and EXIF setting across sessions and shared imports.
 
 ### Fixed
 

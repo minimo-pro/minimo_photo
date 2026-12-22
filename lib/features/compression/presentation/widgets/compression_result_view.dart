@@ -16,6 +16,7 @@ import '../../../../widgets/app_snack_bar.dart';
 import '../../bloc/compress_bloc.dart';
 import '../../bloc/compress_event.dart';
 import '../../bloc/compress_state.dart';
+import '../../domain/compression_result.dart';
 import 'compression_comparison_sheet.dart';
 import 'photo_status_list.dart';
 import 'selected_photos_preview.dart';
@@ -96,6 +97,8 @@ class CompressionResultView extends StatelessWidget {
                     allFailed
                         ? alreadyOptimized
                               ? strings.alreadyOptimizedDescription
+                              : state.compressionError is TargetSizeUnreachable
+                              ? strings.targetUnreachable
                               : strings.compressionFailedDescription
                         : strings.youSavedSize(
                             Utils.formatSize(saved).toLowerCase(),
