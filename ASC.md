@@ -7,7 +7,7 @@
 - iOS version ID: `d63fc125-446f-4787-8b35-76994a54853e` (`1.1.3`,
   `PREPARE_FOR_SUBMISSION`). Live version: `1.1.2`, ID
   `b359c141-74e8-4fc7-8c09-e5fe42ef320d`.
-- Local version: `1.1.6+21` (see `pubspec.yaml`).
+- Local version: `1.2.1+23` (see `pubspec.yaml`).
 - ASC CLI: `7.0.0`, updated with Homebrew and verified on 2026-11-19.
 - UI/export locales: `en`, `de`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `nl`,
   `pt`, `ru`, `tr`, `zh`. App Store mapping: `en → en-US`, `de → de-DE`,

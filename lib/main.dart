@@ -36,7 +36,7 @@ class MainApp extends StatelessWidget {
         supportedLocales: S.supportedLocales,
         routerConfig: _appRouter.config(),
         builder: (context, child) {
-          // rate_my_app and stupid_simple_sheet still read Theme and
+          // stupid_simple_sheet still reads Theme and
           // MaterialLocalizations from package:flutter/material.dart.
           // ignore: deprecated_member_use
           return MaterialUiCompatibilityBridge(child: child!);

@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.2.1]
+
+### Changed
+
+* Update `rate_my_app` to 3.0.0 and `path_provider` to 2.1.7. Refresh transitive dependencies, including the Android photo picker and image processing libraries.
+
 ## [1.2.0]
 
 ### Added

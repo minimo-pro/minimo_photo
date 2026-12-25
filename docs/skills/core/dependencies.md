@@ -18,4 +18,4 @@
 native Android/iOS implementations, resize, orientation correction, JPEG/PNG/HEIC,
 and EXIF control behind one small API.
 
-`upgrader` 14 builds its dialogs with `material_ui` and `cupertino_ui`. App and test widgets import `package:material_ui/material_ui.dart`, and `MaterialApp` uses `GlobalMaterialLocalizations.delegates` from that package. `MaterialUiCompatibilityBridge` keeps `rate_my_app` and `stupid_simple_sheet` working while those packages still import `package:flutter/material.dart`.
+`upgrader` 14 builds its dialogs with `material_ui` and `cupertino_ui`. App and test widgets import `package:material_ui/material_ui.dart`, and `MaterialApp` uses `GlobalMaterialLocalizations.delegates` from that package. `MaterialUiCompatibilityBridge` keeps `stupid_simple_sheet` working while it still imports `package:flutter/material.dart`.

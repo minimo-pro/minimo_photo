@@ -34,6 +34,41 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.2.1': {
+    Language.en: [
+      'we updated how minimo handles temporary files and requests app ratings.',
+    ],
+    Language.de: [
+      'wir haben die Verwaltung temporärer Dateien und die Bewertungsanfrage aktualisiert.',
+    ],
+    Language.es: [
+      'actualizamos cómo minimo gestiona los archivos temporales y solicita valoraciones.',
+    ],
+    Language.fr: [
+      'nous avons mis à jour la gestion des fichiers temporaires et la demande de notation de l’application.',
+    ],
+    Language.hi: [
+      'हमने अस्थायी फ़ाइलों को संभालने और ऐप की रेटिंग माँगने का तरीका अपडेट किया है।',
+    ],
+    Language.it: [
+      'abbiamo aggiornato la gestione dei file temporanei e la richiesta di valutazione dell’app.',
+    ],
+    Language.ja: ['一時ファイルの管理とアプリの評価をお願いする仕組みを更新しました。'],
+    Language.ko: ['임시 파일 관리와 앱 평가 요청 방식을 업데이트했어요.'],
+    Language.nl: [
+      'we hebben bijgewerkt hoe minimo tijdelijke bestanden beheert en om een beoordeling vraagt.',
+    ],
+    Language.pt: [
+      'atualizamos como o minimo gerencia arquivos temporários e solicita avaliações.',
+    ],
+    Language.ru: [
+      'обновили компоненты для работы с временными файлами и запроса оценки приложения.',
+    ],
+    Language.tr: [
+      'geçici dosya yönetimini ve uygulama değerlendirme isteğini güncelledik.',
+    ],
+    Language.zh: ['更新了临时文件管理和应用评分请求机制。'],
+  },
   '1.2.0': {
     Language.en: [
       'set a size limit in MB per photo. minimo skips photos already within the limit.',
