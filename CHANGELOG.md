@@ -6,6 +6,10 @@
 
 * Tap the info icon next to the file size to learn why cropping or editing a photo can change its size.
 
+### Changed
+
+* Update `flutter_image_compress` to 2.5.2. The Android plugin now uses built-in Kotlin for compatibility with Android Gradle Plugin 9.
+
 ## [1.2.1]
 
 ### Changed
