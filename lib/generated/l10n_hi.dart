@@ -189,6 +189,17 @@ class SHi extends S {
       'मूल फ़ोटो रखता है और जहाँ संभव हो, गैलरी से तारीख और मेटाडेटा कॉपी करता है';
 
   @override
+  String get photoSizeHelpTitle => 'आकार अलग क्यों है?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo तस्वीर के चुने गए संस्करण का आकार दिखाता है। क्रॉप करने या दूसरे बदलावों के बाद यह मूल तस्वीर के आकार से अलग हो सकता है।';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'live photo के लिए minimo सिर्फ़ स्थिर तस्वीर का आकार मापता है और उसे कंप्रेस करता है। वीडियो और आवाज़ बनाए रखने के लिए मूल फ़ोटो को बदले बिना एक कॉपी सेव करें।';
+
+  @override
   String get replaceOriginal => 'मूल बदलें';
 
   @override

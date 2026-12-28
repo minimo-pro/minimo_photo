@@ -192,6 +192,17 @@ class STr extends S {
       'orijinali korur ve mümkün olduğunda galerideki tarihi ve meta verileri kopyalar';
 
   @override
+  String get photoSizeHelpTitle => 'boyut neden farklı?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo, görüntünün seçilen sürümünün boyutunu gösterir. kırpma veya başka düzenlemelerden sonra boyut orijinalden farklı olabilir.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'live photo için minimo yalnızca sabit görüntünün boyutunu ölçer ve bu görüntüyü sıkıştırır. videoyu ve sesi korumak için orijinali değiştirmeden bir kopya kaydedin.';
+
+  @override
   String get replaceOriginal => 'orijinali değiştir';
 
   @override

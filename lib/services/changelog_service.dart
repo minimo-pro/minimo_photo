@@ -34,6 +34,43 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.2.2': {
+    Language.en: [
+      'tap the info icon next to the file size to see why it can change after cropping or editing a photo.',
+    ],
+    Language.de: [
+      'tippe auf das Infosymbol neben der Dateigröße, um zu erfahren, warum sie sich nach dem Zuschneiden oder Bearbeiten ändern kann.',
+    ],
+    Language.es: [
+      'toca el icono de información junto al tamaño del archivo para saber por qué puede cambiar al recortar o editar una foto.',
+    ],
+    Language.fr: [
+      'touchez l’icône d’information à côté de la taille du fichier pour savoir pourquoi elle peut changer après un recadrage ou une retouche.',
+    ],
+    Language.hi: [
+      'फ़ोटो क्रॉप या एडिट करने के बाद फ़ाइल का आकार क्यों बदल सकता है, यह जानने के लिए आकार के पास दिए गए जानकारी के आइकन पर टैप करें।',
+    ],
+    Language.it: [
+      'tocca l’icona delle informazioni accanto alle dimensioni del file per scoprire perché possono cambiare dopo un ritaglio o una modifica.',
+    ],
+    Language.ja: ['ファイルサイズの横にある情報アイコンをタップすると、切り取りや編集で写真のファイルサイズが変わる理由を確認できます。'],
+    Language.ko: [
+      '파일 크기 옆의 정보 아이콘을 탭하면 사진을 자르거나 편집한 후 파일 크기가 달라질 수 있는 이유를 확인할 수 있어요.',
+    ],
+    Language.nl: [
+      'tik op het info-icoon naast de bestandsgrootte om te zien waarom die na het bijsnijden of bewerken van een foto kan veranderen.',
+    ],
+    Language.pt: [
+      'toque no ícone de informações ao lado do tamanho do arquivo para saber por que ele pode mudar ao recortar ou editar uma foto.',
+    ],
+    Language.ru: [
+      'нажмите на значок рядом с размером файла, чтобы узнать, почему размер может измениться после обрезки или других правок.',
+    ],
+    Language.tr: [
+      'fotoğrafı kırptıktan veya düzenledikten sonra dosya boyutunun neden değişebileceğini öğrenmek için boyutun yanındaki bilgi simgesine dokunun.',
+    ],
+    Language.zh: ['轻点文件大小旁的信息图标，了解裁剪或编辑照片后文件大小可能发生变化的原因。'],
+  },
   '1.2.1': {
     Language.en: [
       'we updated how minimo handles temporary files and requests app ratings.',

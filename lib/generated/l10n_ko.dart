@@ -187,6 +187,17 @@ class SKo extends S {
       '원본을 유지하고 가능한 경우 촬영 날짜와 보관함의 메타데이터를 복사합니다';
 
   @override
+  String get photoSizeHelpTitle => '크기가 왜 다른가요?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo는 선택한 이미지의 크기를 표시합니다. 자르기 등 편집을 거치면 원본과 크기가 다를 수 있습니다.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'live photo는 정지 이미지의 크기만 측정하고 압축합니다. 동영상과 소리를 유지하려면 원본을 대체하지 말고 복사본을 저장하세요.';
+
+  @override
   String get replaceOriginal => '원본 교체';
 
   @override

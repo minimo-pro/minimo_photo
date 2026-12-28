@@ -182,6 +182,16 @@ class SZh extends S {
   String get saveBesideOriginalDescription => '保留原照片，并尽可能复制拍摄日期和图库中的元数据';
 
   @override
+  String get photoSizeHelpTitle => '为什么大小不同？';
+
+  @override
+  String get photoSizeHelpBody => 'minimo 显示所选图像版本的大小。裁剪或进行其他编辑后，图像大小可能与原图不同。';
+
+  @override
+  String get livePhotoSizeHelp =>
+      '对于实况照片，minimo 只计算并压缩静态图像。要保留视频和声音，请存储副本，不要替换原件。';
+
+  @override
   String get replaceOriginal => '替换原照片';
 
   @override

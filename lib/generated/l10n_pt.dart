@@ -192,6 +192,17 @@ class SPt extends S {
       'mantém o original e copia a data e os metadados da galeria quando possível';
 
   @override
+  String get photoSizeHelpTitle => 'por que o tamanho é diferente?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo mostra o tamanho da versão selecionada da imagem. após um recorte ou outra edição, o tamanho pode ser diferente do original.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'nas live photos, o minimo mede e comprime apenas a imagem estática. para manter o vídeo e o áudio, salve uma cópia sem substituir o original.';
+
+  @override
   String get replaceOriginal => 'substituir o original';
 
   @override

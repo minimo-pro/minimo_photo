@@ -434,6 +434,24 @@ abstract class S {
   /// **'keeps the original and copies its date and gallery metadata when possible'**
   String get saveBesideOriginalDescription;
 
+  /// No description provided for @photoSizeHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'why is the size different?'**
+  String get photoSizeHelpTitle;
+
+  /// No description provided for @photoSizeHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'minimo shows the size of the selected version of the image. after cropping or other edits, this may differ from the original size.'**
+  String get photoSizeHelpBody;
+
+  /// No description provided for @livePhotoSizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'for live photos, minimo measures and compresses only the still image. to keep the video and sound, save a copy without replacing the original.'**
+  String get livePhotoSizeHelp;
+
   /// No description provided for @replaceOriginal.
   ///
   /// In en, this message translates to:

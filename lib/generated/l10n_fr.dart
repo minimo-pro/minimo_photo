@@ -192,6 +192,17 @@ class SFr extends S {
       'conserve l’original et copie si possible la date et les métadonnées de la photothèque';
 
   @override
+  String get photoSizeHelpTitle => 'pourquoi la taille diffère-t-elle ?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo affiche la taille de la version sélectionnée de l’image. après un recadrage ou une autre retouche, elle peut différer de celle de l’original.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'pour les live photos, minimo mesure et compresse uniquement l’image fixe. pour garder la vidéo et le son, enregistrez une copie sans remplacer l’original.';
+
+  @override
   String get replaceOriginal => 'remplacer l\'original';
 
   @override

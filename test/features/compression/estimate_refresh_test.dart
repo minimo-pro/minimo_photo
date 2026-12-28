@@ -38,6 +38,45 @@ void main() {
     expect(bloc.state.isEstimating, isFalse);
   });
 
+  testWidgets('photo size help mentions Live Photos only on iOS', (
+    tester,
+  ) async {
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: platform),
+          localizationsDelegates: S.localizationsDelegates,
+          supportedLocales: S.supportedLocales,
+          home: const Scaffold(
+            body: SizedBox(
+              width: 280,
+              child: SelectedPhotosSummary(
+                selectedCount: 1,
+                thumbnailPaths: [null],
+                originalSize: 2200000,
+                estimatedSize: null,
+                savingsPercent: null,
+                compact: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final strings = S.of(tester.element(find.byType(SelectedPhotosSummary)));
+      final help = find.byTooltip(strings.photoSizeHelpTitle);
+      await tester.tap(help);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(strings.photoSizeHelpBody), findsOneWidget);
+      expect(
+        find.textContaining(strings.livePhotoSizeHelp),
+        platform == TargetPlatform.iOS ? findsOneWidget : findsNothing,
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+  });
+
   for (final compact in [true, false]) {
     testWidgets(
       'summary keeps geometry during calculation (compact: $compact)',

@@ -192,6 +192,17 @@ class SEs extends S {
       'conserva el original y copia la fecha y los metadatos de la galería cuando es posible';
 
   @override
+  String get photoSizeHelpTitle => '¿por qué cambia el tamaño?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo muestra el tamaño de la versión seleccionada de la imagen. si la recortas o la editas, el tamaño puede diferir del original.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'en las live photos, minimo solo mide y comprime la imagen fija. para conservar el vídeo y el sonido, guarda una copia sin reemplazar el original.';
+
+  @override
   String get replaceOriginal => 'reemplazar el original';
 
   @override

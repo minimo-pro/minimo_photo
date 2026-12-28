@@ -192,6 +192,17 @@ class SNl extends S {
       'behoudt het origineel en kopieert waar mogelijk de datum en metadata uit de fotobibliotheek';
 
   @override
+  String get photoSizeHelpTitle => 'waarom verschilt de grootte?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo toont de grootte van de gekozen versie van de afbeelding. na bijsnijden of andere bewerkingen kan die afwijken van de oorspronkelijke grootte.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'bij live photos meet en comprimeert minimo alleen het stilstaande beeld. bewaar een kopie zonder het origineel te vervangen om video en geluid te behouden.';
+
+  @override
   String get replaceOriginal => 'origineel vervangen';
 
   @override

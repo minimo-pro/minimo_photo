@@ -5,6 +5,7 @@ import '../../../../constants/app_icons.dart';
 import '../../../../generated/l10n.dart';
 import '../../../../services/utils.dart';
 import '../../../../theme/app_colors.dart';
+import '../../../../widgets/app_sheet.dart';
 import '../../../../widgets/rolling_counter_text.dart';
 import 'selected_photos_preview.dart';
 
@@ -48,20 +49,52 @@ class SelectedPhotosSummary extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      Utils.formatSize(originalSize).toLowerCase(),
-                      maxLines: 1,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: compact ? 23 : 28,
-                        height: 1,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    IconButton(
+                      tooltip: strings.photoSizeHelpTitle,
+                      icon: SvgPicture.asset(
+                        AppIcons.info,
+                        width: 20,
+                        colorFilter: ColorFilter.mode(
+                          Theme.of(context).colorScheme.onSurface,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      onPressed: () => showAppContentSheet<void>(
+                        context: context,
+                        child: Flexible(
+                          child: SafeArea(
+                            top: false,
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.all(22),
+                              child: Text(
+                                Theme.of(context).platform == TargetPlatform.iOS
+                                    ? '${strings.photoSizeHelpBody}\n\n${strings.livePhotoSizeHelp}'
+                                    : strings.photoSizeHelpBody,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          Utils.formatSize(originalSize).toLowerCase(),
+                          maxLines: 1,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: compact ? 23 : 28,
+                            height: 1,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(width: compact ? 10 : 13),

@@ -185,6 +185,17 @@ class SJa extends S {
       '元の写真を残し、可能な範囲で撮影日とライブラリのメタデータを引き継ぎます';
 
   @override
+  String get photoSizeHelpTitle => 'サイズが違うのはなぜですか？';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo は選択した画像のサイズを表示します。トリミングなどの編集後は、元のサイズと異なる場合があります。';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'live photos では静止画のみがサイズの計算と圧縮の対象です。動画と音声を残すには、オリジナルを置き換えずにコピーを保存してください。';
+
+  @override
   String get replaceOriginal => '元の写真を置き換え';
 
   @override
