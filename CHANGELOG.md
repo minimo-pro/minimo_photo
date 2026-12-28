@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.2.2]
+
+### Added
+
+* Tap the info icon next to the file size to learn why cropping or editing a photo can change its size.
+
 ## [1.2.1]
 
 ### Changed

@@ -193,6 +193,17 @@ class SDe extends S {
       'behält das Original und übernimmt nach Möglichkeit Aufnahmedatum und Metadaten aus der Mediathek';
 
   @override
+  String get photoSizeHelpTitle => 'warum weicht die größe ab?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo zeigt die größe der ausgewählten bildversion an. nach dem zuschneiden oder anderen änderungen kann sie von der originalgröße abweichen.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'bei live photos misst und komprimiert minimo nur das standbild. speichere eine kopie, ohne das original zu ersetzen, um video und ton zu behalten.';
+
+  @override
   String get replaceOriginal => 'original ersetzen';
 
   @override

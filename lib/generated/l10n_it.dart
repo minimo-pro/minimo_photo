@@ -192,6 +192,17 @@ class SIt extends S {
       'mantiene l’originale e copia la data e i metadati della libreria quando possibile';
 
   @override
+  String get photoSizeHelpTitle => 'perché le dimensioni sono diverse?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo mostra le dimensioni della versione selezionata dell’immagine. dopo un ritaglio o altre modifiche, possono differire da quelle dell’originale.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'per le live photo, minimo misura e comprime solo l’immagine statica. per mantenere video e audio, salva una copia senza sostituire l’originale.';
+
+  @override
   String get replaceOriginal => 'sostituisci l\'originale';
 
   @override

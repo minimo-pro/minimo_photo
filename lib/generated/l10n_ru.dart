@@ -189,6 +189,17 @@ class SRu extends S {
       'оставляет оригинал и по возможности переносит дату съёмки и метаданные из медиатеки';
 
   @override
+  String get photoSizeHelpTitle => 'почему размер отличается?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo показывает размер выбранной версии изображения. после обрезки или других правок он может отличаться от размера оригинала.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'для live photo учитывается и сжимается только один кадр. чтобы сохранить видео и звук, сохраните копию без замены оригинала.';
+
+  @override
   String get replaceOriginal => 'заменить оригинал';
 
   @override

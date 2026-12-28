@@ -190,6 +190,17 @@ class SEn extends S {
       'keeps the original and copies its date and gallery metadata when possible';
 
   @override
+  String get photoSizeHelpTitle => 'why is the size different?';
+
+  @override
+  String get photoSizeHelpBody =>
+      'minimo shows the size of the selected version of the image. after cropping or other edits, this may differ from the original size.';
+
+  @override
+  String get livePhotoSizeHelp =>
+      'for live photos, minimo measures and compresses only the still image. to keep the video and sound, save a copy without replacing the original.';
+
+  @override
   String get replaceOriginal => 'replace original';
 
   @override
